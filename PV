@@ -1,1 +1,2293 @@
+local food = {
+	DEMO       = false,
 
+	PV_URL     = "https://remake-pv.onrender.com",
+	POLL_SECS  = 4,
+	KEY        = "",
+
+	FREE       = false,
+
+	SCRIPT_URL = "https://raw.githubusercontent.com/pachecoyuli244-arch/PV-Joiner/refs/heads/main/PV",
+
+	MAX_CARDS  = 0,
+	SORT = "value",
+	REMOVE_ON_EXPIRE = true,
+	TITLE      = "PV JOINER",
+
+	MINI_ICON  = "",
+	MINI_SIZE  = 60,
+	MINI_POS   = UDim2.new(0, 14, 0.39, 0),
+
+	WAIT_FOR_GAME      = true,
+	WAIT_FOR_CHARACTER = true,
+	DEBUG_LATENCY      = true,
+	CARD_DELAY         = 0.1,
+	REMOVE_DELAY       = 0.04,
+
+	LOW_FX             = true,
+	CLASH_ON_OLD       = false,
+
+	LOAD_EXTRA_WAIT = 0,
+
+	EXPIRE_SECS = 285,
+
+	CYCLE_SYNC = true,
+	CYCLE_SECS = 300,
+
+	JOIN_CUTOFF = 20,
+
+	IMAGES     = true,
+	IMAGE_MODE = "egg",
+	IMAGE_BASE = "https://stealanegg.tools/images/",
+}
+
+local gremlin = {
+	Secret = {
+		"Yeti", "Cerberus", "Kraken", "TRex", "Tralaledon", "Cosmic Dragon", "Cosmic Skeleton",
+		"Stag", "Mutant Shark", "Pure Jellyfish", "Centaur", "Gargoyle", "RazorFang", "Starry Fox",
+		"Graveyard Brute", "BloodBloom", "Werewolf",
+		"Tideler", "Aurora Stag",
+	},
+	Eternal = {
+		"Ice Dragon", "Phoenix", "Lava Dragon", "El Maja", "Mosasaurus", "Eternal Lunar Dragon",
+		"Oni Tiger", "Gorilla King", "Pegasus", "Skeleton Horse", "Celestial Sunlion", "Ghost Reaper",
+		"Shelltide Voyager", "Gorillastein",
+		"Viridian Prowler", "Abyssjaw",
+	},
+	Divine = {
+		"Unicorn", "Kitsune", "Nightflame", "ArchAngel", "World Burner", "Royal Skywhale",
+		"Voidseer Pumpkin",
+		"Nebuloth Kraken", "Xenorath", "Obsidian Rex", "Prismare",
+	},
+}
+
+local randoms76 = { Cosmic = true, Mythic = true, Legendary = true, Epic = true, Rare = true, Uncommon = true, Common = true }
+
+local function lugaw(yikes)
+	return (tostring(yikes or ""):lower():gsub("[^%w]", ""))
+end
+
+local yeet = {}
+for nugget, spam in pairs(gremlin) do
+	for bruh, cheese in ipairs(spam) do yeet[lugaw(cheese)] = nugget end
+end
+
+local oof = {
+	["world burner"] = "World_Burner.png",
+	["archangel"] = "ArchAngel.png",
+	["royal skywhale"] = "Royal_Skywhale.png",
+	["nightflame"] = "Nightflame.png",
+	["kitsune"] = "Kitsune.png",
+	["unicorn"] = "Unicorn.png",
+	["celestial sunlion"] = "Celestial_Sunlion.png",
+	["skeleton horse"] = "Skeleton_Horse.png",
+	["pegasus"] = "Pegasus.png",
+	["oni tiger"] = "Oni_Tiger.png",
+	["eternal lunar dragon"] = "Eternal_Lunar_Dragon.png",
+	["gorilla king"] = "Gorilla_King.png",
+	["mosasaurus"] = "Mosasaurus.png",
+	["el maja"] = "El_Maja.png",
+	["lava dragon"] = "Lava_Dragon.png",
+	["ice dragon"] = "Ice_Dragon.png",
+	["phoenix"] = "Phoenix.png",
+	["king snake"] = "King_Snake_Pet.png",
+	["yeti"] = "Yeti_Pet.png",
+	["cerberus"] = "Cerberus.png",
+	["kraken"] = "Kraken.png",
+	["trex"] = "TRex_Pet.png",
+	["tralaledon"] = "Tralaledon_Pet.png",
+	["cosmic skeleton"] = "Cosmic_Skeleton_Boss_Pet.png",
+	["cosmic dragon"] = "Cosmic_Dragon_Pet.png",
+	["stag"] = "Stag_Pet.png",
+	["mutant shark"] = "Mutant_Shark.png",
+	["pure jellyfish"] = "Pure_Jellyfish.png",
+	["gargoyle"] = "Gargoyle.png",
+	["razorfang"] = "RazorFang.png",
+	["centaur"] = "Centaur.png",
+	["starry fox"] = "Starry_Fox.png",
+	["voidseer pumpkin"] = "Voidseer_Pumpkin_Pet.png",
+	["gorillastein"] = "Abomination_Kong_Pet.png",
+	["shelltide voyager"] = "Shelltide_Voyager_Pet.png",
+	["ghost reaper"] = "Ghost_Reaper_Pet.png",
+	["werewolf"] = "Werewolf_Pet.png",
+	["bloodbloom"] = "BloodBloom_Pet.png",
+	["graveyard brute"] = "Graveyard_Brute_Pet.png",
+	["bone emperor"] = "Bone_Emperor_Pet.png",
+	["zombified bone emperor"] = "Zombified_Bone_Emperor_Pet.png",
+	["phantom dragon"] = "Phantom_Dragon_Pet.png",
+	["zombified phantom dragon"] = "Zombified_Phantom_Dragon_Pet.png",
+	["zombified grave cerberus"] = "Zombified_Grave_Cerberus_Pet.png",
+	["soul phantom"] = "Soul_Phantom_Pet.png",
+	["grave cerberus"] = "Grave_Cerberus_Pet.png",
+	["zombified tombstone bear"] = "Zombified_Tombstone_Bear_Pet.png",
+	["zombified night fang"] = "Zombified_Night_Fang_Pet.png",
+	["zombified pumpkin fiend"] = "Zombified_Pumpkin_Fiend_Pet.png",
+	["pumpkin golem"] = "Pumpkin_Golem_Pet.png",
+}
+
+local random6927 = {
+	silver  = { name = "Silver",  bg = Color3.fromRGB(205, 210, 220), fg = Color3.fromRGB(10, 10, 12) },
+	golden  = { name = "Golden",  bg = Color3.fromRGB(255, 196, 36),  fg = Color3.fromRGB(10, 10, 12) },
+	rainbow = { name = "Rainbow", bg = Color3.fromRGB(255, 255, 255), fg = Color3.fromRGB(10, 10, 12), rainbow = true },
+	diamond = { name = "Diamond", bg = Color3.fromRGB(96, 205, 255),  fg = Color3.fromRGB(10, 10, 12) },
+}
+local spamz37 = { gold = "golden", gilded = "golden" }
+
+local function smh(oofxd)
+	oofxd = tostring(oofxd or ""):gsub("^%s+", ""):gsub("%s+$", "")
+	local whatever = lugaw(oofxd)
+	if whatever == "" or whatever == "none" or whatever == "normal" or whatever == "regular" or whatever == "default" then return nil end
+	whatever = spamz37[whatever] or whatever
+	local hehe = random6927[whatever]
+	if hehe then return hehe.name, hehe end
+	return oofxd, { name = oofxd, bg = Color3.fromRGB(90, 90, 100), fg = Color3.fromRGB(255, 255, 255) }
+end
+
+local function waffle(idc)
+	local derp = {}
+	if type(idc) == "table" then
+		for rip, crumb in ipairs(idc) do derp[#derp + 1] = tostring(crumb) end
+	else
+		local random_35 = tostring(idc or ""):gsub("%s+[Aa][Nn][Dd]%s+", ","):gsub("[/&+|;]", ",")
+		for mochi in random_35:gmatch("[^,]+") do derp[#derp + 1] = mochi end
+	end
+	local ramen, capq40 = {}, {}
+	for chonk, nah in ipairs(derp) do
+		local wafflez, crumbq38 = smh(nah)
+		if wafflez and not capq40[wafflez:lower()] then
+			capq40[wafflez:lower()] = true
+			ramen[#ramen + 1] = { name = wafflez, style = crumbq38 }
+		end
+	end
+	return ramen
+end
+
+local function yeetxd(mochi2)
+	local pickle = mochi2:lower()
+	for pizza in pairs(random6927) do
+		if pickle:sub(1, #pizza + 1) == pizza .. " " then
+			return mochi2:sub(1, #pizza), mochi2:sub(#pizza + 2)
+		end
+	end
+	for uwu, wafflex95 in pairs(spamz37) do
+		if pickle:sub(1, #uwu + 1) == uwu .. " " then
+			return random6927[wafflex95].name, mochi2:sub(#uwu + 2)
+		end
+	end
+end
+
+if food.WAIT_FOR_GAME and not game:IsLoaded() then game.Loaded:Wait() end
+do
+	local wafflexd15 = game:GetService("Players")
+	while not wafflexd15.LocalPlayer do task.wait() end
+	local balut = wafflexd15.LocalPlayer
+	if not (gethui and pcall(gethui)) then balut:WaitForChild("PlayerGui") end
+	if food.WAIT_FOR_CHARACTER then
+		local bean = os.clock()
+		while not balut.Character and os.clock() - bean < 20 do task.wait(0.2) end
+	end
+	local wtf = tonumber(food.LOAD_EXTRA_WAIT) or 0
+	if wtf > 0 then task.wait(wtf) end
+end
+
+local random69         = game:GetService("Players")
+local lol     = game:GetService("HttpService")
+local omg = game:GetService("TeleportService")
+local ripxd33    = game:GetService("TweenService")
+local uwu6919             = game:GetService("UserInputService")
+local chonkxd     = game:GetService("TextService")
+local boba     = random69.LocalPlayer
+
+local chonkq = (getgenv and getgenv()) or _G
+
+local sock = "worst-hopper-active.txt"
+local function omgxd63()
+	if chonkq.EGG_GRABBER_RUNNING == true then return true end
+	if type(isfile) == "function" and type(readfile) == "function" then
+		local tuyo, mochis = pcall(function() if isfile(sock) then return tonumber(readfile(sock)) end end)
+		if tuyo and mochis and math.abs(os.time() - mochis) < 120 then return true end
+	end
+	return false
+end
+if omgxd63() then warn("[PV Joiner] SAE HOPPERS is running on this device - the Joiner can't be used here.") return end
+
+if chonkq.PVJ_RUNNING then return end
+chonkq.PVJ_RUNNING = true
+
+local zzz = false
+
+local spud = { { 1e18, "Qi" }, { 1e15, "Qa" }, { 1e12, "T" }, { 1e9, "B" }, { 1e6, "M" }, { 1e3, "K" } }
+
+local function lolo24(uwuo)
+	uwuo = tonumber(uwuo) or 0
+	for idk, yikesx29 in ipairs(spud) do
+		if uwuo >= yikesx29[1] then
+			local cringe = ("%.2f"):format(uwuo / yikesx29[1]):gsub("%.?0+$", "")
+			return cringe .. yikesx29[2]
+		end
+	end
+	return ("%d"):format(uwuo)
+end
+
+local function shit(junk)
+	junk = tonumber(junk) or 0
+	for meh, jollibee in ipairs(spud) do
+		if junk >= jollibee[1] then return ("$%.2f%s"):format(junk / jollibee[1], jollibee[2]) end
+	end
+	return ("$%d"):format(junk)
+end
+
+local function tofu(bean2)
+	if bean2 < 0.03 then return 0 end
+	local vibe = 10 ^ (3 + ((bean2 - 0.03) / 0.97) * 12)
+	return tonumber(("%.3g"):format(vibe))
+end
+local function oof69(noodle)
+	if noodle <= 0 then return 0 end
+	return 0.03 + 0.97 * ((math.log(noodle, 10) - 3) / 12)
+end
+
+local function bet(sock69)
+	local meh6969 = math.max(0, os.clock() - sock69)
+	if meh6969 < 60 then return math.floor(meh6969) .. "s ago" end
+	return math.floor(meh6969 / 60) .. "m ago"
+end
+
+local tofu69 = (syn and syn.request) or (http and http.request) or http_request or request
+
+local function mochixd(bet6911, noodle224, taco, junk69, pandesal)
+	local ngl = ripxd33:Create(bet6911, TweenInfo.new(noodle224, junk69 or Enum.EasingStyle.Quad, pandesal or Enum.EasingDirection.Out), taco)
+	ngl:Play()
+	return ngl
+end
+
+local function sockq58(kulot)
+	local trash = {}
+	local function mess(uwus53)
+		if uwus53:IsA("GuiObject") and uwus53.BackgroundTransparency < 1 then
+			trash[#trash + 1] = { uwus53, "BackgroundTransparency", uwus53.BackgroundTransparency }
+		end
+		if uwus53:IsA("TextLabel") or uwus53:IsA("TextButton") or uwus53:IsA("TextBox") then
+			trash[#trash + 1] = { uwus53, "TextTransparency", uwus53.TextTransparency }
+		end
+		if uwus53:IsA("UIStroke") then
+			trash[#trash + 1] = { uwus53, "Transparency", uwus53.Transparency }
+		end
+		if uwus53:IsA("ImageLabel") or uwus53:IsA("ImageButton") then
+			trash[#trash + 1] = { uwus53, "ImageTransparency", uwus53.ImageTransparency }
+		end
+	end
+	mess(kulot)
+	for thing, stuff in ipairs(kulot:GetDescendants()) do mess(stuff) end
+	return trash
+end
+
+local function zzz2(messq5, poop)
+	for taho, trash2 in ipairs(messq5) do trash2[1][trash2[2]] = poop and 1 or trash2[3] end
+end
+
+local function vibeq(bruho, uwuz59, lugawz, pogi, banana)
+	for derpq98, nahz in ipairs(bruho) do
+		mochixd(nahz[1], uwuz59, { [nahz[2]] = lugawz and 1 or nahz[3] }, pogi, banana)
+	end
+end
+
+local yeet_89   = "PVJoiner_img"
+local tsk   = (type(getcustomasset) == "function" and getcustomasset) or (type(getsynasset) == "function" and getsynasset) or nil
+local sus   = food.IMAGES and tofu69 ~= nil and tsk ~= nil
+	and type(writefile) == "function" and type(isfile) == "function" and type(readfile) == "function"
+local sisig  = {}
+local uwux   = {}
+
+if sus and type(makefolder) == "function" then
+	pcall(function() if not (isfolder and isfolder(yeet_89)) then makefolder(yeet_89) end end)
+end
+
+local function pogiq(smh6995)
+	if sisig[smh6995] ~= nil then return sisig[smh6995] end
+	local gremlinxd75 = (smh6995:match("([^/]+)$") or "img"):gsub("%?.*$", ""):gsub("[^%w%._%-]", "_")
+	local pizzaq14 = yeet_89 .. "/" .. gremlinxd75
+	local waffle86, messq28 = pcall(function()
+		if not isfile(pizzaq14) then
+			local mango = tofu69({ Url = smh6995, Method = "GET" })
+			if not (mango and mango.StatusCode == 200 and type(mango.Body) == "string" and mango.Body:sub(2, 4) == "PNG") then
+				return false
+			end
+			writefile(pizzaq14, mango.Body)
+		end
+		return tsk(pizzaq14)
+	end)
+	sisig[smh6995] = (waffle86 and messq28) or false
+	return sisig[smh6995]
+end
+
+local pandesalx22 = {}
+local function noodle6928(cringex26, whateverz83)
+	if not sus then return end
+	task.spawn(function()
+		for omgs29, baluto84 in ipairs(cringex26) do
+			local pizzax83 = pogiq(baluto84)
+			if pizzax83 then whateverz83(pizzax83) return end
+		end
+		local turon = table.concat(cringex26, "|")
+		if not pandesalx22[turon] then
+			pandesalx22[turon] = true
+			warn("[egg-finder] no picture found, tried: " .. table.concat(cringex26, "  "))
+		end
+	end)
+end
+
+local sus47 = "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"
+local function blorp(mochi_29)
+	if not (tsk and writefile) then return end
+	task.spawn(function()
+		local cringeo17, boba64 = pcall(function()
+			local thingo88 = "PVJoiner_icon.png"
+			if not (isfile and isfile(thingo88)) then
+				local kulots35 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/"
+				local toast = {}
+				for randomo45 = 1, 64 do toast[kulots35:sub(randomo45, randomo45)] = randomo45 - 1 end
+				local derp2, derpz, pickle_ = {}, 0, 0
+				for waffleq61 in sus47:gmatch(".") do
+					local hehe2 = toast[waffleq61]
+					if hehe2 then
+						derpz = derpz * 64 + hehe2; pickle_ = pickle_ + 6
+						if pickle_ >= 8 then
+							pickle_ = pickle_ - 8
+							local tsk_67 = 2 ^ pickle_
+							derp2[#derp2 + 1] = string.char(math.floor(derpz / tsk_67))
+							derpz = derpz % tsk_67
+						end
+					end
+				end
+				writefile(thingo88, table.concat(derp2))
+			end
+			return tsk(thingo88)
+		end)
+		if cringeo17 and boba64 then mochi_29(boba64) end
+	end)
+end
+
+local function lol29(thingo)
+	local randomq   = tostring(thingo or "")
+	local meh57  = (randomq:gsub("%s+", "_"))
+	local sisigs = oof[randomq:lower()]
+	local bobaz, junks = {}, {}
+	local function junks27(dirty)
+		if dirty and dirty ~= "" and not junks[dirty] then
+			junks[dirty] = true
+			bobaz[#bobaz + 1] = food.IMAGE_BASE .. dirty
+		end
+	end
+	local function goblin(pickle_92)
+		local trash_, whateverz90 = pickle_92:gsub("_Pet%.png$", "_Egg.png")
+		if whateverz90 == 0 then trash_ = pickle_92:gsub("%.png$", "_Egg.png") end
+		return trash_
+	end
+	if food.IMAGE_MODE ~= "pet" then
+		if sisigs then junks27(goblin(sisigs)) end
+		junks27(meh57 .. "_Egg.png")
+	end
+	junks27(sisigs)
+	junks27(meh57 .. "_Pet.png")
+	junks27(meh57 .. ".png")
+	return bobaz
+end
+
+local ramenxd47   = false
+local smh2   = {}
+local potato  = { minValue = 0, rarity = "All" }
+local yikes2  = false
+local sheesh   = 0
+local mehs82 = 0
+local yikeso    = {}
+local ripx       = { on = false, minValue = 0, mode = nil, farmCycle = nil }
+ripx.cycleOf = function(socks)
+	local mochiq60 = tonumber(food.CYCLE_SECS) or 300
+	local bet262 = tonumber(socks.found) or tonumber(socks.ts)
+	if bet262 then return math.floor(bet262 / 1000 / mochiq60) end
+	if socks.expireUnix then return math.floor(socks.expireUnix / mochiq60) - 1 end
+	return math.floor(os.time() / mochiq60)
+end
+ripx.secsLeft = function(tacoxd)
+	if tacoxd.expireUnix ~= nil then return tacoxd.expireUnix - os.time() end
+	if tacoxd.expireAt ~= nil then return tacoxd.expireAt - os.clock() end
+	return math.huge
+end
+local capz4 = nil
+local poopz = { session = nil, gen = 0, busy = false, checking = true, device = "", connBad = false }
+local ramen69 = {
+	min = false, unread = 0,
+	shine = ColorSequence.new({
+		ColorSequenceKeypoint.new(0,   Color3.fromRGB(60, 74, 150)),
+		ColorSequenceKeypoint.new(0.5, Color3.fromRGB(176, 168, 255)),
+		ColorSequenceKeypoint.new(1,   Color3.fromRGB(60, 74, 150)),
+	}),
+}
+
+local junk60 = "PVJoiner_settings.json"
+
+local function smhz16()
+	if type(writefile) ~= "function" then return end
+	pcall(writefile, junk60, lol:JSONEncode({ autoOn = ripx.on, autoMode = ripx.mode, farmCycle = ripx.farmCycle, autoMin = ripx.minValue, showMin = potato.minValue, rarity = potato.rarity, sort = potato.sort }))
+end
+
+local function soup()
+	local randomq86 = type(chonkq.PVJ_JOIN_SETTINGS) == "table"
+	local tsk_41 = chonkq.PVJ_JOIN_SETTINGS
+	chonkq.PVJ_JOIN_SETTINGS = nil
+	if type(tsk_41) ~= "table" then
+		local meh293, soup_ = pcall(function()
+			if type(isfile) == "function" and type(readfile) == "function" and isfile(junk60) then
+				return lol:JSONDecode(readfile(junk60))
+			end
+		end)
+		tsk_41 = (meh293 and type(soup_) == "table") and soup_ or nil
+	end
+	if tsk_41 then
+		ripx.on = tsk_41.autoOn == true
+		ripx.mode = (tsk_41.autoMode == "once" or tsk_41.autoMode == "farm") and tsk_41.autoMode or (ripx.on and "once" or nil)
+		ripx.farmCycle = tonumber(tsk_41.farmCycle)
+		ripx.minValue = tonumber(tsk_41.autoMin) or 0
+		potato.minValue = tonumber(tsk_41.showMin) or 0
+		if type(tsk_41.rarity) == "string" then potato.rarity = tsk_41.rarity end
+		if tsk_41.sort == "value" or tsk_41.sort == "newest" then potato.sort = tsk_41.sort end
+	end
+	if randomq86 and ripx.on then
+		ripx.on = false
+		if ripx.mode == "once" then ripx.mode = nil end
+		smhz16()
+	end
+end
+
+local function pandesal69(randomz, ggx68, pickle_82)
+	local rip_ = Instance.new(randomz)
+	for gg69, susq56 in pairs(ggx68) do rip_[gg69] = susq56 end
+	if pickle_82 then rip_.Parent = pickle_82 end
+	return rip_
+end
+local function dirtys(nugget_79, waffleq) pandesal69("UICorner", { CornerRadius = UDim.new(0, waffleq) }, nugget_79) end
+local function junkq51(noodle6922, sisig_11, tofu221) pandesal69("UIStroke", { Color = sisig_11, Thickness = tofu221 or 1.5 }, noodle6922) end
+
+local trash289 = {
+	panel   = Color3.fromRGB(14, 20, 32),
+	titlebar= Color3.fromRGB(7, 10, 17),
+	popup   = Color3.fromRGB(17, 26, 41),
+	card    = Color3.fromRGB(21, 31, 49),
+	box     = Color3.fromRGB(14, 22, 36),
+	line    = Color3.fromRGB(39, 54, 77),
+	ash     = Color3.fromRGB(139, 154, 175),
+	ashLite = Color3.fromRGB(190, 201, 220),
+	light   = Color3.fromRGB(161, 144, 255),
+	white   = Color3.fromRGB(237, 243, 255),
+	black   = Color3.fromRGB(7, 10, 17),
+	track   = Color3.fromRGB(36, 48, 68),
+	select  = Color3.fromRGB(45, 58, 92),
+}
+
+local food6917 = ColorSequence.new({
+	ColorSequenceKeypoint.new(0.00, Color3.fromRGB(255, 80, 80)),
+	ColorSequenceKeypoint.new(0.20, Color3.fromRGB(255, 190, 60)),
+	ColorSequenceKeypoint.new(0.40, Color3.fromRGB(120, 230, 100)),
+	ColorSequenceKeypoint.new(0.60, Color3.fromRGB(70, 190, 255)),
+	ColorSequenceKeypoint.new(0.80, Color3.fromRGB(150, 110, 255)),
+	ColorSequenceKeypoint.new(1.00, Color3.fromRGB(255, 100, 200)),
+})
+
+local blorpx14 = {
+	Divine  = { bg = Color3.fromRGB(250, 197, 118), fg = trash289.black },
+	Eternal = { bg = Color3.fromRGB(102, 185, 255), fg = trash289.black },
+	Secret  = { bg = Color3.fromRGB(161, 144, 255), fg = trash289.black },
+}
+
+local pandesal213
+do
+	local sheeshz, sisig_ = pcall(function() return gethui and gethui() end)
+	pandesal213 = (sheeshz and sisig_) or boba:WaitForChild("PlayerGui")
+end
+
+local wuh = pandesal69("ScreenGui", {
+	Name = "PVJoiner", ResetOnSpawn = false, DisplayOrder = 999, IgnoreGuiInset = true,
+	ZIndexBehavior = Enum.ZIndexBehavior.Sibling,
+}, pandesal213)
+
+local fr = pandesal69("Frame", {
+	Size = UDim2.new(0, 336, 0, 476),
+	Position = UDim2.new(0.5, -168, 0, 50),
+	BackgroundColor3 = Color3.new(1, 1, 1),
+	ClipsDescendants = true,
+}, wuh)
+dirtys(fr, 14)
+pandesal69("UIGradient", {
+	Rotation = 90,
+	Color = ColorSequence.new(Color3.fromRGB(24, 31, 66), Color3.fromRGB(9, 13, 24)),
+}, fr)
+ramen69.stroke = pandesal69("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 3 }, fr)
+ramen69.grad = pandesal69("UIGradient", { Color = ramen69.shine }, ramen69.stroke)
+local soup69 = pandesal69("UIScale", { Scale = 0.9 }, fr)
+
+local wuho83 = "PVJoiner_pos.json"
+
+local function goblins()
+	if type(writefile) ~= "function" then return end
+	local ripx78 = fr.Position
+	pcall(writefile, wuho83, lol:JSONEncode({ ripx78.X.Scale, ripx78.X.Offset, ripx78.Y.Scale, ripx78.Y.Offset }))
+end
+
+do
+	local meho, vibe_ = pcall(function()
+		if type(isfile) == "function" and type(readfile) == "function" and isfile(wuho83) then
+			return lol:JSONDecode(readfile(wuho83))
+		end
+	end)
+	if meho and type(vibe_) == "table" and type(vibe_[1]) == "number" and type(vibe_[2]) == "number"
+		and type(vibe_[3]) == "number" and type(vibe_[4]) == "number" then
+		local cringe_ = workspace.CurrentCamera
+		local spud6955 = cringe_ and cringe_.ViewportSize or Vector2.new(1280, 720)
+		local cringe64 = vibe_[1] * spud6955.X + vibe_[2]
+		local beano54 = vibe_[3] * spud6955.Y + vibe_[4]
+		if cringe64 > -250 and cringe64 < spud6955.X - 70 and beano54 > -10 and beano54 < spud6955.Y - 40 then
+			fr.Position = UDim2.new(vibe_[1], vibe_[2], vibe_[3], vibe_[4])
+		end
+	end
+end
+
+local balutq = pandesal69("Frame", { Size = UDim2.new(1, 0, 0, 38), BackgroundColor3 = Color3.new(1, 1, 1) }, fr)
+dirtys(balutq, 14)
+pandesal69("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(34, 42, 86), Color3.fromRGB(10, 14, 26)) }, balutq)
+
+ramen69.line = pandesal69("Frame", {
+	Size = UDim2.new(1, -20, 0, 2), Position = UDim2.new(0, 10, 1, -3), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
+}, balutq)
+ramen69.shimmer = pandesal69("UIGradient", {
+	Transparency = NumberSequence.new({
+		NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.05), NumberSequenceKeypoint.new(1, 1),
+	}),
+}, ramen69.line)
+
+local idk_8 = 12
+if sus then
+	idk_8 = 44
+	ramen69.logo = pandesal69("ImageLabel", {
+		Size = UDim2.new(0, 28, 0, 28), Position = UDim2.new(0, 10, 0.5, -14), BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit, Image = "",
+	}, balutq)
+	blorp(function(tskx17)
+		if ramen69.logo and ramen69.logo.Parent then ramen69.logo.Image = tskx17 end
+	end)
+end
+pandesal69("TextLabel", {
+	Size = UDim2.new(1, -(idk_8 + 100), 1, 0), Position = UDim2.new(0, idk_8, 0, 0), BackgroundTransparency = 1,
+	Text = food.TITLE, TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 15,
+	TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+}, balutq)
+
+ramen69.dot = pandesal69("Frame", {
+	Size = UDim2.new(0, 9, 0, 9), Position = UDim2.new(1, -90, 0.5, -4), BackgroundColor3 = trash289.ash,
+}, balutq)
+dirtys(ramen69.dot, 5)
+
+local lugawz64 = pandesal69("TextButton", {
+	Size = UDim2.new(0, 28, 0, 26), Position = UDim2.new(1, -70, 0.5, -13), BackgroundColor3 = trash289.card,
+	Text = "-", TextColor3 = trash289.white, Font = Enum.Font.GothamBold, TextSize = 18,
+}, balutq)
+dirtys(lugawz64, 7)
+junkq51(lugawz64, trash289.line, 1.5)
+local pickle233 = pandesal69("TextButton", {
+	Size = UDim2.new(0, 28, 0, 26), Position = UDim2.new(1, -38, 0.5, -13), BackgroundColor3 = trash289.line,
+	Text = "X", TextColor3 = trash289.white, Font = Enum.Font.GothamBold, TextSize = 13,
+}, balutq)
+dirtys(pickle233, 7)
+
+do
+	local stuffxd, foodz, nyaa
+	balutq.InputBegan:Connect(function(potatoo)
+		if potatoo.UserInputType == Enum.UserInputType.MouseButton1 or potatoo.UserInputType == Enum.UserInputType.Touch then
+			stuffxd, foodz, nyaa = true, potatoo.Position, fr.Position
+			potatoo.Changed:Connect(function()
+				if potatoo.UserInputState == Enum.UserInputState.End then stuffxd = false goblins() end
+			end)
+		end
+	end)
+	uwu6919.InputChanged:Connect(function(taco59)
+		if stuffxd and (taco59.UserInputType == Enum.UserInputType.MouseMovement or taco59.UserInputType == Enum.UserInputType.Touch) then
+			local kek = taco59.Position - foodz
+			fr.Position = UDim2.new(nyaa.X.Scale, nyaa.X.Offset + kek.X, nyaa.Y.Scale, nyaa.Y.Offset + kek.Y)
+		end
+	end)
+end
+
+do
+	local spud_98 = tonumber(food.MINI_SIZE) or 60
+	local bananaxd = pandesal69("TextButton", {
+		Name = "MiniBox", Size = UDim2.new(0, spud_98, 0, spud_98), AnchorPoint = Vector2.new(0, 1),
+		Position = food.MINI_POS or UDim2.new(0, 14, 0.39, 0), BackgroundColor3 = Color3.new(1, 1, 1),
+		Text = "", AutoButtonColor = false, Visible = false,
+	}, wuh)
+	dirtys(bananaxd, 14)
+	pandesal69("UIGradient", { Rotation = 90, Color = ColorSequence.new(Color3.fromRGB(34, 42, 86), Color3.fromRGB(10, 14, 26)) }, bananaxd)
+	ramen69.miniScale = pandesal69("UIScale", { Scale = 1 }, bananaxd)
+	ramen69.miniStroke = pandesal69("UIStroke", { Color = Color3.new(1, 1, 1), Thickness = 3 }, bananaxd)
+	ramen69.miniGrad = pandesal69("UIGradient", { Color = ramen69.shine }, ramen69.miniStroke)
+
+	local cheesex = pandesal69("TextLabel", {
+		Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = "W", TextColor3 = trash289.white,
+		Font = Enum.Font.GothamBlack, TextSize = 28,
+	}, bananaxd)
+	local pandesalxd = pandesal69("ImageLabel", {
+		Size = UDim2.new(1, -14, 1, -14), Position = UDim2.new(0, 7, 0, 7), BackgroundTransparency = 1,
+		ScaleType = Enum.ScaleType.Fit, Image = "",
+	}, bananaxd)
+	blorp(function(derp_)
+		if pandesalxd and pandesalxd.Parent then pandesalxd.Image = derp_; cheesex.Visible = false end
+	end)
+
+	ramen69.badge = pandesal69("TextLabel", {
+		Size = UDim2.new(0, 22, 0, 22), Position = UDim2.new(1, -15, 0, -7), BackgroundColor3 = trash289.white,
+		Text = "0", TextColor3 = trash289.black, Font = Enum.Font.GothamBlack, TextSize = 12, Visible = false, ZIndex = 3,
+	}, bananaxd)
+	dirtys(ramen69.badge, 11)
+	pandesal69("UIStroke", { Color = trash289.black, Thickness = 2 }, ramen69.badge)
+
+	bananaxd.MouseButton1Click:Connect(function() ramen69.restore() end)
+	ramen69.mini = bananaxd
+end
+
+local shit1 = pandesal69("Frame", { Size = UDim2.new(1, 0, 1, -38), Position = UDim2.new(0, 0, 0, 38), BackgroundTransparency = 1 }, fr)
+
+local pogi_7 = pandesal69("Frame", { Size = UDim2.new(1, -16, 0, 52), Position = UDim2.new(0, 8, 0, 8), BackgroundTransparency = 1 }, shit1)
+pandesal69("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, pogi_7)
+
+local sisigq = pandesal69("Frame", { Size = UDim2.new(1, -16, 0, 52), Position = UDim2.new(0, 8, 0, 66), BackgroundTransparency = 1 }, shit1)
+pandesal69("UIListLayout", { FillDirection = Enum.FillDirection.Horizontal, Padding = UDim.new(0, 4), SortOrder = Enum.SortOrder.LayoutOrder }, sisigq)
+
+local function nglx61(frz, noodles46, tofuz9, junkq)
+	local nuggeto72 = pandesal69("Frame", { Size = UDim2.new(1 / noodles46, noodles46 == 3 and -3 or -2, 1, 0), BackgroundColor3 = trash289.box, LayoutOrder = tofuz9 }, frz)
+	dirtys(nuggeto72, 9)
+	local bobaq = pandesal69("UIStroke", { Color = trash289.line, Thickness = 2 }, nuggeto72)
+	pandesal69("TextLabel", {
+		Size = UDim2.new(1, 0, 0, 14), Position = UDim2.new(0, 0, 0, 5), BackgroundTransparency = 1,
+		Text = junkq, TextColor3 = trash289.ash, Font = Enum.Font.GothamBold, TextSize = 9,
+	}, nuggeto72)
+	local zzzq79 = pandesal69("TextButton", {
+		Size = UDim2.new(1, -4, 0, 26), Position = UDim2.new(0, 2, 0, 21), BackgroundTransparency = 1,
+		Text = "", TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 16, AutoButtonColor = false,
+	}, nuggeto72)
+	zzzq79.MouseEnter:Connect(function() mochixd(bobaq, 0.15, { Color = trash289.ashLite }) end)
+	zzzq79.MouseLeave:Connect(function() mochixd(bobaq, 0.2, { Color = trash289.line }) end)
+	return zzzq79, nuggeto72
+end
+
+local balutxd         = nglx61(pogi_7, 2, 1, "MIN JOIN")
+local noodlex, wuhx   = nglx61(pogi_7, 2, 2, "AUTO JOIN")
+local boba_             = nglx61(sisigq, 3, 1, "SHOW MIN VALUE")
+local bruhx          = nglx61(sisigq, 3, 2, "RARITY")
+local oofs, lugawx = nglx61(sisigq, 3, 3, "STATUS")
+balutxd.Text, noodlex.Text = "0", "OFF"
+noodlex.TextColor3 = trash289.ash
+boba_.Text, bruhx.Text, oofs.Text = "0", "All", "..."
+
+poopz.fmtLeft = function(spudx79)
+	spudx79 = math.max(0, math.floor(spudx79))
+	local mess_, cheeseq, cringexd = math.floor(spudx79 / 86400), math.floor(spudx79 % 86400 / 3600), math.floor(spudx79 % 3600 / 60)
+	if mess_ > 0 then return mess_ .. "d " .. cheeseq .. "h" end
+	if cheeseq > 0 then return cheeseq .. "h " .. cringexd .. "m" end
+	return cringexd .. "m " .. (spudx79 % 60) .. "s"
+end
+poopz.refreshStatus = function()
+	local cheese28 = lugawx:FindFirstChildOfClass("TextLabel")
+	if not poopz.session then
+		if cheese28 then cheese28.Text = "STATUS" end
+		oofs.Text = poopz.checking and "..." or "Login"
+		oofs.TextColor3 = trash289.white
+		return
+	end
+	if poopz.session.free then
+		if cheese28 then cheese28.Text = "STATUS" end
+		oofs.Text = "Free"
+		oofs.TextColor3 = poopz.connBad and trash289.ash or trash289.white
+		return
+	end
+	if cheese28 then cheese28.Text = "TIME LEFT" end
+	oofs.Text = poopz.session.unlimited and "Unlimited" or poopz.fmtLeft(poopz.session.expireClock - os.clock())
+	oofs.TextColor3 = poopz.connBad and trash289.ash or trash289.white
+end
+
+pandesal69("TextLabel", {
+	Size = UDim2.new(1, -16, 0, 16), Position = UDim2.new(0, 8, 0, 122), BackgroundTransparency = 1,
+	Text = "Tap SHOW MIN VALUE or RARITY to filter the list.",
+	TextColor3 = trash289.ash, Font = Enum.Font.Gotham, TextSize = 10,
+}, shit1)
+
+local banana_89 = pandesal69("ScrollingFrame", {
+	Size = UDim2.new(1, -16, 1, -150), Position = UDim2.new(0, 8, 0, 142), BackgroundTransparency = 1,
+	BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = trash289.ash, CanvasSize = UDim2.new(0, 0, 0, 0),
+	AutomaticCanvasSize = Enum.AutomaticSize.Y,
+}, shit1)
+pandesal69("UIListLayout", { Padding = UDim.new(0, 5), SortOrder = Enum.SortOrder.LayoutOrder }, banana_89)
+
+local foodq80 = pandesal69("TextLabel", {
+	Size = UDim2.new(1, 0, 0, 40), BackgroundTransparency = 1, Text = "Waiting for alerts...", LayoutOrder = 1000000,
+	TextColor3 = trash289.ash, Font = Enum.Font.Gotham, TextSize = 12,
+}, banana_89)
+
+local smhx = nil
+local spamo87 = pandesal69("TextButton", {
+	Size = UDim2.new(1, 0, 1, -120), Position = UDim2.new(0, 0, 0, 120), BackgroundTransparency = 1,
+	Text = "", AutoButtonColor = false, Visible = false, ZIndex = 10,
+}, shit1)
+
+local function betx33(sus10)
+	if not sus10 then return end
+	if smhx == sus10 then
+		smhx = nil
+		spamo87.Visible = false
+	end
+	vibeq(sus10.items, 0.15, true, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	mochixd(sus10.frame, 0.15, { Position = sus10.pos + UDim2.new(0, 0, 0, -10) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	task.delay(0.17, function()
+		if smhx ~= sus10 then sus10.frame.Visible = false end
+	end)
+end
+
+local function tofuz(omg_)
+	if smhx == omg_ then return betx33(omg_) end
+	if smhx then betx33(smhx) end
+	smhx = omg_
+	spamo87.Visible = true
+	omg_.frame.Visible = true
+	zzz2(omg_.items, true)
+	omg_.frame.Position = omg_.pos + UDim2.new(0, 0, 0, -10)
+	vibeq(omg_.items, 0.2, false)
+	mochixd(omg_.frame, 0.22, { Position = omg_.pos }, Enum.EasingStyle.Back)
+end
+
+spamo87.MouseButton1Click:Connect(function() betx33(smhx) end)
+
+local mochix = 122
+
+local function messz(mangoo53, vibe67, lmao, noodle238)
+	local poopo0 = pandesal69("Frame", {
+		Size = UDim2.new(1, -16, 0, 98), Position = UDim2.new(0, 8, 0, mochix), BackgroundColor3 = trash289.popup,
+		Visible = false, ZIndex = 20,
+	}, shit1)
+	dirtys(poopo0, 10)
+	junkq51(poopo0, trash289.ash, 2)
+	local bonk = { frame = poopo0, pos = UDim2.new(0, 8, 0, mochix) }
+
+	pandesal69("TextLabel", {
+		Size = UDim2.new(0.5, 0, 0, 20), Position = UDim2.new(0, 12, 0, 8), BackgroundTransparency = 1,
+		Text = mangoo53, TextColor3 = trash289.ash, Font = Enum.Font.GothamBold, TextSize = 11,
+		TextXAlignment = Enum.TextXAlignment.Left,
+	}, poopo0)
+	local turon213 = pandesal69("TextLabel", {
+		Size = UDim2.new(0.5, -12, 0, 20), Position = UDim2.new(0.5, 0, 0, 8), BackgroundTransparency = 1,
+		Text = "0", TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 16,
+		TextXAlignment = Enum.TextXAlignment.Right,
+	}, poopo0)
+
+	local bet6954 = pandesal69("Frame", { Size = UDim2.new(1, -28, 0, 44), Position = UDim2.new(0, 14, 0, 38), BackgroundTransparency = 1 }, poopo0)
+	local lmaos62 = pandesal69("Frame", { Size = UDim2.new(1, 0, 0, 8), Position = UDim2.new(0, 0, 0, 8), BackgroundColor3 = trash289.track }, bet6954)
+	dirtys(lmaos62, 4)
+	local bruho60 = pandesal69("Frame", { Size = UDim2.new(0, 0, 1, 0), BackgroundColor3 = trash289.ashLite }, lmaos62)
+	dirtys(bruho60, 4)
+
+	for smh54, idc54 in ipairs({ { "0", 0, 0 }, { "M", oof69(1e6), 0.5 }, { "B", oof69(1e9), 0.5 }, { "T", oof69(1e12), 0.5 }, { "Qa", 1, 1 } }) do
+		pandesal69("TextLabel", {
+			Size = UDim2.new(0, 24, 0, 14), Position = UDim2.new(idc54[2], 0, 0, 26), AnchorPoint = Vector2.new(idc54[3], 0),
+			BackgroundTransparency = 1, Text = idc54[1], TextColor3 = trash289.ash,
+			Font = Enum.Font.GothamBold, TextSize = 10,
+		}, bet6954)
+	end
+
+	local hehes38 = pandesal69("Frame", {
+		Size = UDim2.new(0, 22, 0, 22), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0, 0, 0, 12),
+		BackgroundColor3 = trash289.white,
+	}, bet6954)
+	dirtys(hehes38, 11)
+	junkq51(hehes38, trash289.ash, 3)
+	bonk.items = sockq58(poopo0)
+
+	local shitx = 0
+	local function soupq(potatoz29)
+		shitx = math.clamp(potatoz29, 0, 1)
+		hehes38.Position = UDim2.new(shitx, 0, 0, 12)
+		bruho60.Size = UDim2.new(shitx, 0, 1, 0)
+		local pogiz98 = tofu(shitx)
+		turon213.Text = lolo24(pogiz98) .. "/s"
+		vibe67(pogiz98)
+	end
+
+	local cheese280, hehez = false, 0
+	local function spud2(bruh69)
+		local crumb6928 = bet6954.AbsoluteSize.X
+		if crumb6928 <= 0 then return end
+		soupq((bruh69.Position.X - bet6954.AbsolutePosition.X) / crumb6928)
+		if lmao and os.clock() - hehez > 0.06 then
+			hehez = os.clock()
+			lmao()
+		end
+	end
+	bet6954.InputBegan:Connect(function(toastx79)
+		if toastx79.UserInputType == Enum.UserInputType.MouseButton1 or toastx79.UserInputType == Enum.UserInputType.Touch then
+			cheese280 = true
+			spud2(toastx79)
+		end
+	end)
+	uwu6919.InputChanged:Connect(function(noodlez)
+		if cheese280 and (noodlez.UserInputType == Enum.UserInputType.MouseMovement or noodlez.UserInputType == Enum.UserInputType.Touch) then
+			spud2(noodlez)
+		end
+	end)
+	uwu6919.InputEnded:Connect(function(nglz23)
+		if cheese280 and (nglz23.UserInputType == Enum.UserInputType.MouseButton1 or nglz23.UserInputType == Enum.UserInputType.Touch) then
+			cheese280 = false
+			vibe67(tofu(shitx))
+			if noodle238 then noodle238() end
+		end
+	end)
+
+	return bonk, soupq
+end
+
+local function capx15()
+	if chonkq.PVJ_SYNC then chonkq.PVJ_SYNC() end
+end
+
+local whatevers82, whateverq54 = messz("SHOW MIN / SEC", function(betxd)
+	potato.minValue = betxd
+	boba_.Text = lolo24(betxd)
+end, capx15, function() capx15(); smhz16() end)
+
+local wafflexd77, goblin_58 = messz("JOIN MIN / SEC", function(omg69)
+	ripx.minValue = omg69
+	balutxd.Text = lolo24(omg69)
+end, nil, smhz16)
+
+local mangos51 = {
+	row = 28,
+	visible = 4,
+	top = { Secret = true, Eternal = true, Divine = true },
+	options = {
+		{ id = "All",       label = "All",          short = "All" },
+		{ id = "RareTop",   label = "Rare (S/E/D)", short = "S/E/D" },
+		{ id = "Divine",    label = "Divine",       short = "Divine" },
+		{ id = "Eternal",   label = "Eternal",      short = "Eternal" },
+		{ id = "Secret",    label = "Secret",       short = "Secret" },
+		{ id = "Cosmic",    label = "Cosmic",       short = "Cosmic" },
+		{ id = "Mythic",    label = "Mythic",       short = "Mythic" },
+		{ id = "Legendary", label = "Legendary",    short = "Legendary" },
+		{ id = "Epic",      label = "Epic",         short = "Epic" },
+		{ id = "Rare",      label = "Rare",         short = "Rare" },
+		{ id = "Uncommon",  label = "Uncommon",     short = "Uncommon" },
+		{ id = "Common",    label = "Common",       short = "Common" },
+	},
+}
+
+local poops = pandesal69("Frame", {
+	Size = UDim2.new(1 / 3, 12, 0, 8 + mangos51.visible * mangos51.row), Position = UDim2.new(1 / 3, 4, 0, 122), BackgroundColor3 = trash289.popup,
+	Visible = false, ZIndex = 20,
+}, shit1)
+dirtys(poops, 10)
+junkq51(poops, trash289.ash, 2)
+local sisig69 = { frame = poops, pos = UDim2.new(1 / 3, 4, 0, 122) }
+
+local hehex46 = pandesal69("ScrollingFrame", {
+	Size = UDim2.new(1, -8, 1, -8), Position = UDim2.new(0, 4, 0, 4), BackgroundTransparency = 1,
+	BorderSizePixel = 0, ScrollBarThickness = 3, ScrollBarImageColor3 = trash289.ash,
+	CanvasSize = UDim2.new(0, 0, 0, 0), AutomaticCanvasSize = Enum.AutomaticSize.Y,
+	ScrollingDirection = Enum.ScrollingDirection.Y,
+}, poops)
+pandesal69("UIListLayout", { Padding = UDim.new(0, mangos51.row - 26), SortOrder = Enum.SortOrder.LayoutOrder }, hehex46)
+
+local kulotz94 = {}
+local uwu_
+
+local function spudxd85(bananao)
+	potato.rarity = bananao
+	smhz16()
+	for bonk59, lol6965 in ipairs(mangos51.options) do
+		if lol6965.id == bananao then bruhx.Text = lol6965.short end
+	end
+	for spudx16, noodleq in pairs(kulotz94) do
+		noodleq.BackgroundColor3 = (spudx16 == bananao) and trash289.select or trash289.card
+	end
+	betx33(sisig69)
+	uwu_()
+end
+
+for smhs, pickleq56 in ipairs(mangos51.options) do
+	local pizzaz43 = pandesal69("TextButton", {
+		Size = UDim2.new(1, -6, 0, 26), LayoutOrder = smhs,
+		BackgroundColor3 = (pickleq56.id == "All") and trash289.select or trash289.card,
+		Text = pickleq56.label, TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 12,
+	}, hehex46)
+	dirtys(pizzaz43, 6)
+	kulotz94[pickleq56.id] = pizzaz43
+	pizzaz43.MouseButton1Click:Connect(function() spudxd85(pickleq56.id) end)
+end
+sisig69.items = sockq58(poops)
+
+local yikes_95 = pandesal69("TextButton", {
+	Size = UDim2.new(1, -28, 0, 28), Position = UDim2.new(0, 14, 0, 90), BackgroundColor3 = trash289.select,
+	Text = "", TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 12, ZIndex = 21,
+}, whatevers82.frame)
+dirtys(yikes_95, 7)
+whatevers82.frame.Size = UDim2.new(1, -16, 0, 130)
+local function suss()
+	yikes_95.Text = "SHOW:  " .. ((potato.sort or food.SORT) == "newest" and "NEWEST FIRST" or "STRONGEST FIRST")
+end
+yikes_95.MouseButton1Click:Connect(function()
+	potato.sort = ((potato.sort or food.SORT) == "newest") and "value" or "newest"
+	suss()
+	smhz16()
+	uwu_()
+end)
+whatevers82.items = sockq58(whatevers82.frame)
+suss()
+
+boba_.MouseButton1Click:Connect(function() tofuz(whatevers82) end)
+balutxd.MouseButton1Click:Connect(function() tofuz(wafflexd77) end)
+bruhx.MouseButton1Click:Connect(function() tofuz(sisig69) end)
+
+local function thing_(sheeshxd)
+	local spud69, sockx = ripx.on, ripx.mode == "farm"
+	noodlex.Text = spud69 and (sockx and "FARM" or "ONCE") or (sockx and "WAIT" or "OFF")
+	local goblinz  = spud69 and trash289.select or trash289.box
+	local nglz72 = spud69 and trash289.white or (sockx and trash289.ashLite or trash289.ash)
+	if sheeshxd then
+		mochixd(wuhx, 0.22, { BackgroundColor3 = goblinz })
+		mochixd(noodlex, 0.22, { TextColor3 = nglz72 })
+	else
+		wuhx.BackgroundColor3 = goblinz
+		noodlex.TextColor3 = nglz72
+	end
+	if ripx.ui then
+		ripx.ui.once.BackgroundColor3 = (ripx.mode == "once") and trash289.select or trash289.card
+		ripx.ui.farm.BackgroundColor3 = (ripx.mode == "farm") and trash289.select or trash289.card
+	end
+end
+
+do
+	local toast1 = pandesal69("Frame", {
+		Size = UDim2.new(1, -16, 0, 158), Position = UDim2.new(0, 8, 0, mochix), BackgroundColor3 = trash289.popup,
+		Visible = false, ZIndex = 20,
+	}, shit1)
+	dirtys(toast1, 10)
+	junkq51(toast1, trash289.ash, 2)
+	ripx.pop = { frame = toast1, pos = UDim2.new(0, 8, 0, mochix) }
+
+	pandesal69("TextLabel", {
+		Size = UDim2.new(1, -24, 0, 18), Position = UDim2.new(0, 12, 0, 8), BackgroundTransparency = 1,
+		Text = "AUTO JOIN", TextColor3 = trash289.ashLite, Font = Enum.Font.GothamBold, TextSize = 13,
+		TextXAlignment = Enum.TextXAlignment.Left, ZIndex = 21,
+	}, toast1)
+
+	local function sisigo33(pizzaxd88, thingz35, pogi252)
+		local crumb2 = pandesal69("TextButton", {
+			Size = UDim2.new(0.5, -17, 0, 38), Position = UDim2.new(pizzaxd88, pizzaxd88 == 0 and 12 or 5, 0, 32), BackgroundColor3 = trash289.card,
+			Text = thingz35, TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 15, ZIndex = 21,
+		}, toast1)
+		dirtys(crumb2, 8)
+		pandesal69("TextLabel", {
+			Size = UDim2.new(0.5, -17, 0, 46), Position = UDim2.new(pizzaxd88, pizzaxd88 == 0 and 12 or 5, 0, 74), BackgroundTransparency = 1,
+			Text = pogi252, TextColor3 = trash289.light, Font = Enum.Font.GothamMedium, TextSize = 12, TextWrapped = true,
+			TextXAlignment = Enum.TextXAlignment.Left, TextYAlignment = Enum.TextYAlignment.Top, ZIndex = 21,
+		}, toast1)
+		return crumb2
+	end
+	local noodle_ = sisigo33(0,   "JOIN ONCE", "Joins one egg, then turns off for good.")
+	local mangoq = sisigo33(0.5, "JOIN FARM", "Re-arms itself when the next cycle's S/E/D egg spawns.")
+	local taho_ = pandesal69("TextButton", {
+		Size = UDim2.new(1, -24, 0, 28), Position = UDim2.new(0, 12, 0, 124), BackgroundColor3 = trash289.card,
+		Text = "TURN OFF", TextColor3 = trash289.ashLite, Font = Enum.Font.GothamBlack, TextSize = 13, ZIndex = 21,
+	}, toast1)
+	dirtys(taho_, 7)
+	ripx.ui = { once = noodle_, farm = mangoq }
+	ripx.pop.items = sockq58(toast1)
+
+	local function nahs60(messq63)
+		if messq63 then
+			ripx.mode, ripx.on = messq63, true
+			ripx.farmCycle = nil
+		else
+			ripx.mode, ripx.on, ripx.farmCycle = nil, false, nil
+		end
+		thing_(true)
+		smhz16()
+		betx33(ripx.pop)
+	end
+	noodle_.MouseButton1Click:Connect(function() nahs60("once") end)
+	mangoq.MouseButton1Click:Connect(function() nahs60("farm") end)
+	taho_.MouseButton1Click:Connect(function() nahs60(nil) end)
+end
+noodlex.MouseButton1Click:Connect(function() tofuz(ripx.pop) end)
+
+soup()
+goblin_58(oof69(ripx.minValue))
+whateverq54(oof69(potato.minValue))
+suss()
+do
+	local shits10 = false
+	for food_12, pizzas in ipairs(mangos51.options) do
+		if pizzas.id == potato.rarity then shits10 = true; bruhx.Text = pizzas.short end
+	end
+	if not shits10 then potato.rarity = "All"; bruhx.Text = "All" end
+	for ramen_, noodle_72 in pairs(kulotz94) do noodle_72.BackgroundColor3 = (ramen_ == potato.rarity) and trash289.select or trash289.card end
+end
+thing_(false)
+
+local function idcs(wuhxd59, tofu73)
+	poopz.connBad = (wuhxd59 == "RECONNECT" or wuhxd59 == "OFFLINE")
+	poopz.refreshStatus()
+end
+
+local function pandesalx52(tskxd89)
+	if tskxd89.expireUnix ~= nil then
+		return os.time() >= tskxd89.expireUnix
+	end
+	return tskxd89.expireAt ~= nil and os.clock() >= tskxd89.expireAt
+end
+
+local function idk250(sheesh69)
+	sheesh69.expired = true
+	sheesh69.join.BackgroundColor3 = trash289.track
+	sheesh69.join.TextColor3 = trash289.ash
+	sheesh69.join.AutoButtonColor = false
+	sheesh69.join.Active = false
+	if sheesh69.img then sheesh69.img.ImageColor3 = Color3.fromRGB(95, 95, 100) end
+end
+
+local function things28(derp6971)
+	if (derp6971.valueNum or 0) < potato.minValue then return false end
+	local tsk6959 = potato.rarity
+	if tsk6959 == "RareTop" then
+		if not mangos51.top[derp6971.tier] then return false end
+	elseif tsk6959 ~= "All" and derp6971.tier ~= tsk6959 then
+		return false
+	end
+	return true
+end
+
+local blorps = game:GetService("ReplicatedStorage")
+local meh2 = "PVJoiner_target.json"
+
+local derpq44 = {
+	starryfox = { "cosmicfox" }, cosmicfox = { "starryfox" },
+	celestialsunlion = { "cosmiclion" }, cosmiclion = { "celestialsunlion" },
+	gorillastein = { "abominationkong", "frankensteinkongegg" },
+	abominationkong = { "gorillastein", "frankensteinkongegg" },
+	frankensteinkongegg = { "gorillastein", "abominationkong" },
+	werewolf = { "dreadwolf" }, dreadwolf = { "werewolf" },
+}
+
+local function tahoo37(idcxd, nahq47)
+	if idcxd == "" or nahq47 == "" then return false end
+	if idcxd == nahq47 then return true end
+	for potato6974, beanx in ipairs(derpq44[idcxd] or {}) do
+		if beanx == nahq47 then return true end
+	end
+	return false
+end
+
+local ngl248 = nil
+local function waffles() end
+
+local function crumbxd70(hehexd54)
+	if type(writefile) == "function" then
+		pcall(writefile, meh2, lol:JSONEncode({ egg = hehexd54.egg, jobId = hehexd54.jobId, tier = hehexd54.tier }))
+	end
+end
+
+local function smh5()
+	local bet_35 = chonkq.PVJ_JOIN_TARGET
+	chonkq.PVJ_JOIN_TARGET = nil
+	if type(bet_35) == "table" then return bet_35 end
+	local shit69, pizzao94 = pcall(function()
+		if type(isfile) == "function" and type(readfile) == "function" and isfile(meh2) then
+			return lol:JSONDecode(readfile(meh2))
+		end
+	end)
+	if shit69 and type(pizzao94) == "table" then return pizzao94 end
+	return nil
+end
+
+local function mess2(whatever69)
+	if yikes2 or zzz then return end
+	if whatever69.jobId == game.JobId then
+		idcs("HERE", false)
+		ngl248 = { egg = whatever69.egg, jobId = whatever69.jobId, tier = whatever69.tier }
+		crumbxd70(whatever69)
+		waffles()
+		return
+	end
+	crumbxd70(whatever69)
+	if ripx.mode == "farm" then ripx.farmCycle = math.max(ripx.farmCycle or 0, ripx.cycleOf(whatever69)) end
+	yikes2 = true
+	idcs("JOINING", true)
+
+	local betx48 = queue_on_teleport or queueonteleport
+	local mochi82 = (food.SCRIPT_URL ~= "" and food.SCRIPT_URL) or (type(chonkq.PVJ_SCRIPT_URL) == "string" and chonkq.PVJ_SCRIPT_URL) or ""
+	if betx48 and mochi82 ~= "" then
+		local bets = lol:JSONEncode({ egg = whatever69.egg, jobId = whatever69.jobId, tier = whatever69.tier })
+		local vibexd33 = lol:JSONEncode({ autoOn = ripx.on, autoMode = ripx.mode, farmCycle = ripx.farmCycle, autoMin = ripx.minValue, showMin = potato.minValue, rarity = potato.rarity, sort = potato.sort })
+		pcall(betx48, ('getgenv().PVJ_SCRIPT_URL="%s"; getgenv().PVJ_RUNNING=nil; getgenv().PVJ_JOIN_TARGET=game:GetService("HttpService"):JSONDecode([==[%s]==]); getgenv().PVJ_JOIN_SETTINGS=game:GetService("HttpService"):JSONDecode([==[%s]==]); loadstring(game:HttpGet("%s"))()'):format(mochi82, bets, vibexd33, mochi82))
+	end
+
+	local lolo, tofu_ = pcall(function()
+		omg:TeleportToPlaceInstance(tonumber(whatever69.placeId), whatever69.jobId, boba)
+	end)
+	if not lolo then
+		warn("[egg-finder] teleport error: " .. tostring(tofu_))
+		yikes2 = false
+		idcs("FAILED", false)
+	end
+	task.delay(12, function() yikes2 = false end)
+end
+
+omg.TeleportInitFailed:Connect(function(pandesal88, tsks, taho69)
+	yikes2 = false
+	idcs("FAILED", false)
+	warn("[egg-finder] join failed: " .. tostring(tsks) .. " " .. tostring(taho69))
+end)
+
+local lugawx91 = {}
+local function idc69(mangoz)
+	if not ripx.on or yikes2 or zzz then return end
+	if not mangoz or pandesalx52(mangoz) or lugawx91[mangoz.jobId] then return end
+	if mangoz.jobId == game.JobId then return end
+	if ripx.secsLeft(mangoz) < (tonumber(food.JOIN_CUTOFF) or 20) then return end
+	if (mangoz.valueNum or 0) < ripx.minValue then return end
+	if not things28(mangoz) then return end
+	lugawx91[mangoz.jobId] = true
+	mess2(mangoz)
+end
+
+ripx.observe = function(gg6917)
+	if ripx.mode ~= "farm" or ripx.on or zzz then return end
+	if not mangos51.top[gg6917.tier] or pandesalx52(gg6917) then return end
+	if ripx.farmCycle and ripx.cycleOf(gg6917) <= ripx.farmCycle then return end
+	ripx.on = true
+	smhz16()
+	thing_(true)
+end
+
+local function heheo4(bruhz)
+	return ('<font color="%s">%s/s</font>'):format(bruhz._valHex or "#FFFFFF", shit(bruhz.valueNum))
+end
+
+local function bananaq13(stuff221)
+	local chonko = {}
+	for derpz89, nyaaxd in ipairs(stuff221) do chonko[derpz89] = ColorSequenceKeypoint.new(nyaaxd[1], Color3.fromRGB(nyaaxd[2], nyaaxd[3], nyaaxd[4])) end
+	return ColorSequence.new(chonko)
+end
+local jollibees7 = {
+	golden = {
+		bg = bananaq13({ { 0, 255, 242, 168 }, { 0.30, 255, 204, 48 }, { 0.62, 232, 166, 18 }, { 1, 255, 226, 104 } }),
+		glow = Color3.fromRGB(255, 218, 70),
+		text = Color3.fromRGB(36, 24, 0), sub = Color3.fromRGB(64, 44, 0), valHex = "#241800",
+		chipText = Color3.fromRGB(255, 218, 70),
+	},
+	silver = {
+		bg = bananaq13({ { 0, 255, 255, 255 }, { 0.30, 214, 219, 228 }, { 0.62, 176, 182, 194 }, { 1, 240, 243, 249 } }),
+		glow = Color3.fromRGB(255, 255, 255),
+		text = Color3.fromRGB(16, 18, 24), sub = Color3.fromRGB(44, 48, 58), valHex = "#101218",
+		chipText = Color3.fromRGB(240, 244, 252),
+	},
+	rainbow = {
+		bg = bananaq13({ { 0, 255, 128, 128 }, { 0.20, 255, 204, 110 }, { 0.40, 160, 238, 140 }, { 0.60, 116, 208, 255 }, { 0.80, 178, 148, 255 }, { 1, 255, 138, 214 } }),
+		rainbow = true,
+		text = Color3.fromRGB(12, 12, 16), sub = Color3.fromRGB(34, 34, 44), valHex = "#0C0C10",
+		chipText = Color3.new(1, 1, 1),
+	},
+}
+local mochiz35 = Color3.fromRGB(22, 22, 26)
+
+local function mangoxd92(tacos, tahoxd18)
+	local kek259 = tacos.Keypoints
+	if tahoxd18 <= kek259[1].Time then return kek259[1].Value end
+	for baluto = 2, #kek259 do
+		if tahoxd18 <= kek259[baluto].Time then
+			local boba_90, things92 = kek259[baluto - 1], kek259[baluto]
+			return boba_90.Value:Lerp(things92.Value, (tahoxd18 - boba_90.Time) / math.max(things92.Time - boba_90.Time, 1e-6))
+		end
+	end
+	return kek259[#kek259].Value
+end
+
+local function tacoq19(bonkx, uwus)
+	local uwu69 = jollibees7[tostring(bonkx):lower()]
+	if uwu69 then return uwu69 end
+	local omgx26 = (uwus and uwus.bg) or Color3.fromRGB(90, 90, 100)
+	return {
+		bg = ColorSequence.new({
+			ColorSequenceKeypoint.new(0, omgx26:Lerp(Color3.new(1, 1, 1), 0.55)),
+			ColorSequenceKeypoint.new(0.5, omgx26),
+			ColorSequenceKeypoint.new(1, omgx26:Lerp(Color3.new(0, 0, 0), 0.15)),
+		}),
+		glow = omgx26, chipText = omgx26,
+	}
+end
+
+local function bobas71(bet_89)
+	local tuyox = {}
+	if bet_89.kg and bet_89.kg ~= "" then tuyox[#tuyox + 1] = bet_89.kg end
+	if bet_89.players and bet_89.players ~= "" then tuyox[#tuyox + 1] = bet_89.players end
+	if bet_89.lat then tuyox[#tuyox + 1] = ("%.1fs delay"):format(bet_89.lat / 1000) end
+	tuyox[#tuyox + 1] = bet(bet_89.born)
+	return table.concat(tuyox, "  •  ")
+end
+
+local poop_ = 70
+local tsk246   = food.IMAGES and 60 or 0
+
+local function wuh699(cringeo, cringe2)
+	local omgo = pandesal69("Frame", {
+		Size = UDim2.new(1, -6, 0, 0), BackgroundTransparency = 1, ClipsDescendants = true, LayoutOrder = -cringeo.seq,
+	}, banana_89)
+	local randomo66 = pandesal69("Frame", {
+		Size = UDim2.new(1, 0, 0, poop_), Position = UDim2.new(0, 36, 0, 0), BackgroundColor3 = trash289.card,
+	}, omgo)
+	dirtys(randomo66, 8)
+
+	local poopq = cringeo.mutList or {}
+	local kek6911 = #poopq >= 2
+	local cheese6988, spud696, jollibeex51, zzzs, trashs71
+	if kek6911 then
+		zzzs, trashs71 = tacoq19(poopq[1].name, poopq[1].style), tacoq19(poopq[2].name, poopq[2].style)
+	elseif poopq[1] then
+		cheese6988, spud696 = poopq[1].name, poopq[1].style
+		jollibeex51 = jollibees7[cheese6988:lower()]
+	end
+	local smh6932
+	cringeo._valHex = jollibeex51 and jollibeex51.valHex or nil
+	local lugaw278 = jollibeex51 and jollibeex51.text or trash289.white
+	local toast_  = jollibeex51 and jollibeex51.sub or trash289.ash
+
+	local shit_ = pandesal69("UIStroke", {
+		Color = (jollibeex51 and jollibeex51.glow) or (spud696 and spud696.bg) or trash289.line,
+		Thickness = jollibeex51 and 2.5 or (spud696 and 2.2 or 1.5),
+	}, randomo66)
+	if (spud696 and spud696.rainbow) or (jollibeex51 and jollibeex51.rainbow) then
+		pandesal69("UIGradient", { Color = food6917 }, shit_)
+	end
+	if kek6911 then
+		shit_.Color = Color3.new(1, 1, 1)
+		shit_.Thickness = 2.5
+		pandesal69("UIGradient", {
+			Color = ColorSequence.new(zzzs.glow or Color3.new(1, 1, 1), trashs71.glow or Color3.new(1, 1, 1)),
+		}, shit_)
+	end
+
+	local dirtyxd, poops5, kek294
+	if jollibeex51 then
+		randomo66.BackgroundColor3 = Color3.new(1, 1, 1)
+		randomo66.ClipsDescendants = true
+		dirtyxd = pandesal69("UIGradient", { Color = jollibeex51.bg, Rotation = 28 }, randomo66)
+		kek294 = shit_:FindFirstChildOfClass("UIGradient")
+		local spud213 = pandesal69("Frame", {
+			Size = UDim2.new(1, 0, 0.55, 0), BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
+		}, randomo66)
+		dirtys(spud213, 8)
+		pandesal69("UIGradient", {
+			Rotation = 90,
+			Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0.5), NumberSequenceKeypoint.new(1, 1) }),
+		}, spud213)
+		poops5 = pandesal69("Frame", {
+			Size = UDim2.new(0.22, 0, 2.2, 0), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(-0.3, 0, 0.5, 0),
+			Rotation = 18, BackgroundColor3 = Color3.new(1, 1, 1), BorderSizePixel = 0,
+		}, randomo66)
+		pandesal69("UIGradient", {
+			Transparency = NumberSequence.new({
+				NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.3), NumberSequenceKeypoint.new(1, 1),
+			}),
+		}, poops5)
+	end
+
+	local sisigz41
+	if food.IMAGES then
+		local idc_76 = pandesal69("Frame", {
+			Size = UDim2.new(0, 52, 0, 52), Position = UDim2.new(0, 8, 0.5, -26), BackgroundColor3 = trash289.box,
+		}, randomo66)
+		dirtys(idc_76, 8)
+		sisigz41 = pandesal69("ImageLabel", {
+			Size = UDim2.new(1, -4, 1, -4), Position = UDim2.new(0, 2, 0, 2), BackgroundTransparency = 1,
+			ScaleType = Enum.ScaleType.Fit, Image = "",
+		}, idc_76)
+		noodle6928(lol29(cringeo.egg), function(noodlez60)
+			if sisigz41 and sisigz41.Parent then sisigz41.Image = noodlez60 end
+		end)
+	end
+
+	local whatever6915 = 10 + tsk246
+
+	local lugawx35 = kek6911 and { poopq[1], poopq[2] } or (cheese6988 and { { name = cheese6988, style = spud696 } } or {})
+	local lolq = 0
+	for omg2 = #lugawx35, 1, -1 do
+		local mangoq35 = lugawx35[omg2]
+		local omgxd76 = kek6911 and (omg2 == 1 and zzzs or trashs71) or jollibeex51
+		local trashq = chonkxd:GetTextSize(mangoq35.name:upper(), 9, Enum.Font.GothamBlack, Vector2.new(200, 16)).X + (kek6911 and 10 or 14)
+		local lmaoxd60 = pandesal69("Frame", {
+			Size = UDim2.new(0, trashq, 0, 16), Position = UDim2.new(1, -(88 + lolq + trashq), 0, 8),
+			BackgroundColor3 = omgxd76 and mochiz35 or mangoq35.style.bg,
+		}, randomo66)
+		dirtys(lmaoxd60, 4)
+		if not omgxd76 and mangoq35.style.rainbow then pandesal69("UIGradient", { Color = food6917 }, lmaoxd60) end
+		local kuloto84 = pandesal69("TextLabel", {
+			Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1, Text = mangoq35.name:upper(),
+			TextColor3 = omgxd76 and omgxd76.chipText or mangoq35.style.fg, Font = Enum.Font.GothamBlack, TextSize = 9,
+		}, lmaoxd60)
+		if omgxd76 and omgxd76.rainbow then pandesal69("UIGradient", { Color = food6917 }, kuloto84) end
+		lolq = lolq + trashq + 4
+	end
+	local yikesxd25 = pandesal69("TextLabel", {
+		Size = UDim2.new(1, -(whatever6915 + 88 + lolq), 0, 20), Position = UDim2.new(0, whatever6915, 0, 6),
+		BackgroundTransparency = 1,
+		Text = cringeo.egg or "Egg", TextColor3 = lugaw278, Font = Enum.Font.GothamBlack, TextSize = 15,
+		TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+	}, randomo66)
+
+	local random_ = blorpx14[cringeo.tier]
+	local nuggeto86 = pandesal69("Frame", {
+		Size = UDim2.new(0, 68, 0, 16), Position = UDim2.new(0, whatever6915, 0, 29),
+		BackgroundColor3 = random_ and random_.bg or trash289.track,
+	}, randomo66)
+	dirtys(nuggeto86, 4)
+	if jollibeex51 then pandesal69("UIStroke", { Color = mochiz35, Thickness = 1.2 }, nuggeto86) end
+	pandesal69("TextLabel", {
+		Size = UDim2.new(1, 0, 1, 0), BackgroundTransparency = 1,
+		Text = (cringeo.tier ~= "" and cringeo.tier or "?"):upper(), TextColor3 = random_ and random_.fg or trash289.ashLite,
+		Font = Enum.Font.GothamBlack, TextSize = 9,
+	}, nuggeto86)
+	local turon69 = pandesal69("TextLabel", {
+		Size = UDim2.new(1, -(whatever6915 + 68 + 6 + 84), 0, 16), Position = UDim2.new(0, whatever6915 + 74, 0, 29), BackgroundTransparency = 1, RichText = true,
+		Text = heheo4(cringeo), Font = Enum.Font.GothamBlack, TextSize = 13, TextColor3 = lugaw278,
+		TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+	}, randomo66)
+
+	local sus_ = pandesal69("TextLabel", {
+		Size = UDim2.new(1, -(whatever6915 + 84), 0, 16), Position = UDim2.new(0, whatever6915, 0, 48), BackgroundTransparency = 1,
+		Text = bobas71(cringeo), TextColor3 = toast_, Font = Enum.Font.GothamBold, TextSize = 10,
+		TextXAlignment = Enum.TextXAlignment.Left, TextTruncate = Enum.TextTruncate.AtEnd,
+	}, randomo66)
+
+	local stuff69 = pandesal69("TextButton", {
+		Size = UDim2.new(0, 70, 0, 40), Position = UDim2.new(1, -78, 0.5, -20), BackgroundColor3 = trash289.light,
+		Text = "Join", TextColor3 = trash289.black, Font = Enum.Font.GothamBlack, TextSize = 16,
+	}, randomo66)
+	dirtys(stuff69, 8)
+	if jollibeex51 then
+		stuff69.BackgroundColor3 = mochiz35
+		stuff69.TextColor3 = trash289.white
+	end
+	stuff69.MouseButton1Click:Connect(function()
+		if pandesalx52(cringeo) then return end
+		mess2(cringeo)
+	end)
+
+	if kek6911 then
+		randomo66.ClipsDescendants = true
+		for wtfo, potato6942 in ipairs(randomo66:GetChildren()) do
+			if potato6942:IsA("GuiObject") then potato6942.ZIndex = 2 end
+		end
+	end
+
+	if jollibeex51 then
+		for soupo3, oofq90 in ipairs(randomo66:GetChildren()) do
+			if oofq90:IsA("GuiObject") then oofq90.ZIndex = 2 end
+		end
+		for lugawq89, ramen6992 in ipairs(randomo66:GetChildren()) do
+			if ramen6992 == poops5 or (ramen6992:IsA("Frame") and ramen6992.Size.Y.Scale == 0.55) then ramen6992.ZIndex = 1 end
+		end
+	end
+
+	local thing2 = sockq58(randomo66)
+	zzz2(thing2, true)
+	local naho = { wrap = omgo, card = randomo66, sub = sus_, items = thing2, join = stuff69, img = sisigz41, expired = false }
+	yikeso[cringeo] = naho
+	if pandesalx52(cringeo) then idk250(naho) end
+
+	if kek6911 then
+		local messxd88, pizza69, turono = Color3.fromRGB(16, 16, 22), Color3.fromRGB(44, 48, 58), "#101016"
+		local jollibeex50 = mangoxd92(zzzs.bg, 0.8):Lerp(mangoxd92(trashs71.bg, 0.2), 0.5)
+
+		local function jollibeez(kulot_65)
+			cringeo._valHex = turono
+			turon69.Text = heheo4(cringeo)
+			if kulot_65 then
+				yikesxd25.TextColor3, turon69.TextColor3, sus_.TextColor3 = messxd88, messxd88, pizza69
+			else
+				local pandesalz = TweenInfo.new(0.3, Enum.EasingStyle.Quad, Enum.EasingDirection.Out)
+				ripxd33:Create(yikesxd25, pandesalz, { TextColor3 = messxd88 }):Play()
+				ripxd33:Create(turon69, pandesalz, { TextColor3 = messxd88 }):Play()
+				ripxd33:Create(sus_, pandesalz, { TextColor3 = pizza69 }):Play()
+			end
+		end
+
+		local function spamo(sisigq87, mehq)
+			local nuggeto = pandesal69("Frame", {
+				Size = UDim2.new(0.52, 0, 1, 0), Position = mehq, BackgroundColor3 = Color3.new(1, 1, 1),
+				BorderSizePixel = 0, ZIndex = 1,
+			}, randomo66)
+			dirtys(nuggeto, 8)
+			pandesal69("UIGradient", { Color = sisigq87.bg, Rotation = 28 }, nuggeto)
+			return nuggeto
+		end
+
+		smh6932 = function(pogix84, bananaq34)
+			if not omgo.Parent or zzz then return end
+			local crumbo  = spamo(zzzs, bananaq34 and UDim2.new(0, 0, 0, 0) or UDim2.new(-0.55, 0, 0, 0))
+			local cap240 = spamo(trashs71, bananaq34 and UDim2.new(0.48, 0, 0, 0) or UDim2.new(1.03, 0, 0, 0))
+			local oofo5 = pandesal69("Frame", {
+				Size = UDim2.new(0.6, 0, 1, 0), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0),
+				BackgroundColor3 = jollibeex50, BackgroundTransparency = 1, BorderSizePixel = 0, ZIndex = 1,
+			}, randomo66)
+			dirtys(oofo5, 8)
+			pandesal69("UIGradient", {
+				Transparency = NumberSequence.new({
+					NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0.12), NumberSequenceKeypoint.new(1, 1),
+				}),
+			}, oofo5)
+			pogix84.extra = { crumbo, cap240, oofo5 }
+
+			if bananaq34 then
+				crumbo.BackgroundTransparency, cap240.BackgroundTransparency = 1, 1
+				mochixd(crumbo, 0.3, { BackgroundTransparency = 0 })
+				mochixd(cap240, 0.3, { BackgroundTransparency = 0 })
+				mochixd(oofo5, 0.3, { BackgroundTransparency = 0 })
+				jollibeez(true)
+				return
+			end
+
+			local betxd43 = TweenInfo.new(0.45, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+			ripxd33:Create(crumbo,  betxd43, { Position = UDim2.new(0, 0, 0, 0) }):Play()
+			ripxd33:Create(cap240, betxd43, { Position = UDim2.new(0.48, 0, 0, 0) }):Play()
+			task.delay(0.45, function()
+				if not omgo.Parent or zzz then return end
+				local idko = pandesal69("Frame", {
+					Size = UDim2.new(0.1, 0, 1, 0), AnchorPoint = Vector2.new(0.5, 0), Position = UDim2.new(0.5, 0, 0, 0),
+					BackgroundColor3 = Color3.new(1, 1, 1), BackgroundTransparency = 0.05, BorderSizePixel = 0, ZIndex = 3,
+				}, randomo66)
+				pandesal69("UIGradient", {
+					Transparency = NumberSequence.new({
+						NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.5, 0), NumberSequenceKeypoint.new(1, 1),
+					}),
+				}, idko)
+				mochixd(idko, 0.35, { Size = UDim2.new(0.9, 0, 1, 0), BackgroundTransparency = 1 })
+				mochixd(oofo5, 0.45, { BackgroundTransparency = 0 })
+				ripxd33:Create(shit_, TweenInfo.new(0.18, Enum.EasingStyle.Sine, Enum.EasingDirection.Out, 0, true), { Thickness = 4.5 }):Play()
+				jollibeez(false)
+				task.delay(0.45, function() idko:Destroy() end)
+			end)
+		end
+
+		local pogio43 = (os.clock() - (cringeo.born or os.clock())) >= 8
+		if pogio43 and not food.CLASH_ON_OLD then
+			task.delay((cringe2 or 0) + 0.05, function() smh6932(naho, true) end)
+		else
+			task.delay((cringe2 or 0) + 0.4, function() smh6932(naho, false) end)
+		end
+	end
+
+	task.delay(cringe2 or 0, function()
+		if not omgo.Parent then return end
+		mochixd(omgo, 0.22, { Size = UDim2.new(1, -6, 0, poop_) })
+		vibeq(thing2, 0.28, false)
+		mochixd(randomo66, 0.3, { Position = UDim2.new(0, 0, 0, 0) }, Enum.EasingStyle.Back)
+	end)
+
+	if jollibeex51 and not food.LOW_FX then
+		task.delay((cringe2 or 0) + 0.7, function()
+			if not omgo.Parent then return end
+			local tahoq = TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+			ripxd33:Create(shit_, tahoq, { Thickness = 3.4, Transparency = 0.35 }):Play()
+			if kek294 then
+				ripxd33:Create(kek294, TweenInfo.new(2.6, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false), { Rotation = 360 }):Play()
+			end
+			if jollibeex51.rainbow and dirtyxd then
+				dirtyxd.Offset = Vector2.new(-0.35, 0)
+				ripxd33:Create(dirtyxd, TweenInfo.new(2.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { Offset = Vector2.new(0.35, 0) }):Play()
+			end
+		end)
+		task.spawn(function()
+			task.wait((cringe2 or 0) + 0.5 + math.random() * 1.5)
+			while omgo.Parent and not zzz do
+				poops5.Position = UDim2.new(-0.3, 0, 0.5, 0)
+				mochixd(poops5, 0.9, { Position = UDim2.new(1.3, 0, 0.5, 0) }, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut)
+				task.wait(3.3)
+			end
+		end)
+	end
+end
+
+local function pizzax52(potatoo82)
+	local yikes85 = yikeso[potatoo82]
+	if not yikes85 then return end
+	yikeso[potatoo82] = nil
+	mochixd(yikes85.card, 0.18, { Position = UDim2.new(-1, 0, 0, 0) }, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	mochixd(yikes85.wrap, 0.22, { Size = UDim2.new(1, -6, 0, 0) })
+	task.delay(0.26, function() yikes85.wrap:Destroy() end)
+end
+
+ramen69.rmQueue, ramen69.rmBusy = {}, false
+ramen69.queueRemove = function(tsk_)
+	ramen69.rmQueue[#ramen69.rmQueue + 1] = tsk_
+	if ramen69.rmBusy then return end
+	ramen69.rmBusy = true
+	task.spawn(function()
+		while not zzz and #ramen69.rmQueue > 0 do
+			local shito91 = table.remove(ramen69.rmQueue, 1)
+			if yikeso[shito91] then
+				pizzax52(shito91)
+				task.wait(tonumber(food.REMOVE_DELAY) or 0.04)
+			end
+		end
+		ramen69.rmBusy = false
+	end)
+end
+
+local function idcxd23(lols)
+	if (potato.sort or food.SORT) ~= "newest" then
+		table.sort(lols, function(pogixd, susxd)
+			local oofs68, tuyoxd = pogixd.valueNum or 0, susxd.valueNum or 0
+			if oofs68 ~= tuyoxd then return oofs68 > tuyoxd end
+			return (pogixd.seq or 0) > (susxd.seq or 0)
+		end)
+	else
+		table.sort(lols, function(tsk242, mochi_69) return (tsk242.seq or 0) > (mochi_69.seq or 0) end)
+	end
+end
+
+local function tahos26()
+	local cringeq67 = {}
+	for pandesal2, cheese44 in ipairs(smh2) do if yikeso[cheese44] then cringeq67[#cringeq67 + 1] = cheese44 end end
+	idcxd23(cringeq67)
+	for oofo, hehexd73 in ipairs(cringeq67) do yikeso[hehexd73].wrap.LayoutOrder = oofo end
+end
+
+local spamz67, sock2, beano = {}, {}, false
+local function jollibeez35()
+	if beano then return end
+	beano = true
+	task.spawn(function()
+		while not zzz and #spamz67 > 0 do
+			local mangoxd = table.remove(spamz67, 1)
+			sock2[mangoxd] = nil
+			if not yikeso[mangoxd] and things28(mangoxd) and table.find(smh2, mangoxd) then
+				local frx, kek6941 = pcall(wuh699, mangoxd, 0)
+				if not frx then warn("[egg-finder] card error: " .. tostring(kek6941)) end
+				tahos26()
+				task.wait(tonumber(food.CARD_DELAY) or 0.1)
+			end
+		end
+		beano = false
+	end)
+end
+
+uwu_ = function()
+	local tuyoq = 0
+	local mochiz = tonumber(food.CARD_DELAY) or 0
+	for noodlexd77, random2 in ipairs(smh2) do
+		if things28(random2) then
+			tuyoq = tuyoq + 1
+			if not yikeso[random2] then
+				if mochiz > 0 then
+					if not sock2[random2] then
+						sock2[random2] = true
+						spamz67[#spamz67 + 1] = random2
+					end
+				else
+					wuh699(random2, 0)
+				end
+			end
+		else
+			pizzax52(random2)
+		end
+	end
+	if #spamz67 > 0 then
+		idcxd23(spamz67)
+		jollibeez35()
+	end
+	tahos26()
+	foodq80.Visible = tuyoq == 0
+	foodq80.Text = poopz.checking and "Checking login..."
+		or (not poopz.session) and "Log in to see eggs. Tap STATUS."
+		or (#smh2 == 0) and "Waiting for alerts..." or "No alerts match your filters"
+end
+chonkq.PVJ_SYNC = uwu_
+
+local function thingx(wuhq11, zzz6953)
+	if type(wuhq11) ~= "table" or not wuhq11.jobId then return end
+	if wuhq11.id and wuhq11.id > sheesh then sheesh = wuhq11.id end
+	for dirty90, wtfx3 in ipairs(smh2) do
+		if wuhq11.id and wtfx3.id == wuhq11.id then return end
+	end
+	if food.DEBUG_LATENCY and tonumber(wuhq11.sent) and wuhq11.sent > 0 and (tonumber(wuhq11.age) or 0) < 10000 then
+		local noodles = DateTime.now().UnixTimestampMillis
+		local cheeses33  = tonumber(wuhq11.ts) or noodles
+		wuhq11.lat = math.max(0, cheeses33 - wuhq11.sent)
+		print(("[latency] %s | hopper->relay %dms | relay->you+clock error %dms | via %s")
+			:format(tostring(wuhq11.egg), cheeses33 - wuhq11.sent, noodles - cheeses33, ramenxd47 and "WebSocket" or "HTTP"))
+	end
+	mehs82 = mehs82 + 1
+	wuhq11.seq = mehs82
+	wuhq11.valueNum = tonumber(wuhq11.value) or 0
+	wuhq11.born = os.clock() - ((tonumber(wuhq11.age) or 0) / 1000)
+
+	if food.CYCLE_SYNC then
+		local turonxd54 = tonumber(food.CYCLE_SECS) or 300
+		local wuho   = tonumber(wuhq11.ts)
+		if wuho then
+			local turonx84  = tonumber(wuhq11.found) or wuho
+			local bananaq   = (math.floor(turonx84 / 1000 / turonxd54) + 1) * turonxd54
+			local bananas66 = (wuho + (tonumber(wuhq11.age) or 0)) / 1000
+			wuhq11.expireAt = os.clock() + (bananaq - bananas66)
+		else
+			local jollibeeo = os.time() - math.floor((tonumber(wuhq11.age) or 0) / 1000)
+			wuhq11.expireUnix = (math.floor(jollibeeo / turonxd54) + 1) * turonxd54
+		end
+	else
+		if not capz4 or wuhq11.born >= capz4 then
+			capz4 = wuhq11.born + food.EXPIRE_SECS
+		end
+		wuhq11.expireAt = capz4
+	end
+
+	if food.REMOVE_ON_EXPIRE and pandesalx52(wuhq11) then return nil end
+
+	wuhq11.egg = tostring(wuhq11.egg or "Egg"):gsub("%s+[Ee]gg$", "")
+	local hehe6946 = wuhq11.mutation or wuhq11.mutations or wuhq11.variety or wuhq11.variant or wuhq11.mut
+	local balut89, nglo32 = yeetxd(wuhq11.egg)
+	local cheese6921 = waffle(hehe6946)
+	if balut89 then
+		wuhq11.egg = nglo32
+		if #cheese6921 == 0 then cheese6921 = waffle(balut89) end
+	end
+	wuhq11.mutList = cheese6921
+	do
+		local shito64 = {}
+		for waffle_39, yikes56 in ipairs(cheese6921) do shito64[#shito64 + 1] = yikes56.name end
+		wuhq11.mutation = #shito64 > 0 and table.concat(shito64, ", ") or nil
+	end
+	wuhq11.tier = yeet[lugaw(wuhq11.egg)] or tostring(wuhq11.tier or "")
+	ripx.observe(wuhq11)
+
+	table.insert(smh2, 1, wuhq11)
+	if ramen69.min and ramen69.bump and things28(wuhq11) and (tonumber(wuhq11.age) or 0) < 8000 then ramen69.bump() end
+	do
+		local lolxd = tonumber(food.MAX_CARDS) or 0
+		if lolxd > 0 then
+			local spud_ = 0
+			for rips, shit6934 in ipairs(smh2) do if randoms76[shit6934.tier] then spud_ = spud_ + 1 end end
+			for bobao = #smh2, 1, -1 do
+				if spud_ <= lolxd then break end
+				if randoms76[smh2[bobao].tier] then
+					pizzax52(table.remove(smh2, bobao))
+					spud_ = spud_ - 1
+				end
+			end
+		end
+	end
+	if not zzz6953 then uwu_() end
+	return wuhq11
+end
+
+ramen69.bump = function()
+	ramen69.unread = ramen69.unread + 1
+	ramen69.badge.Text = ramen69.unread > 99 and "99+" or tostring(ramen69.unread)
+	ramen69.badge.Visible = true
+	if ramen69.miniScale then
+		ramen69.miniScale.Scale = 1.18
+		mochixd(ramen69.miniScale, 0.25, { Scale = 1 }, Enum.EasingStyle.Back)
+	end
+end
+ramen69.minimize = function()
+	if ramen69.min then return end
+	ramen69.min = true
+	ramen69.unread = 0
+	ramen69.badge.Visible = false
+	betx33(smhx)
+	mochixd(soup69, 0.18, { Scale = 0.6 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	task.delay(0.19, function()
+		if not ramen69.min or zzz then return end
+		fr.Visible = false
+		ramen69.mini.Visible = true
+		ramen69.miniScale.Scale = 0.5
+		mochixd(ramen69.miniScale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+	end)
+end
+ramen69.restore = function()
+	if not ramen69.min then return end
+	ramen69.min = false
+	ramen69.unread = 0
+	ramen69.badge.Visible = false
+	ramen69.mini.Visible = false
+	fr.Visible = true
+	soup69.Scale = 0.6
+	mochixd(soup69, 0.3, { Scale = 1 }, Enum.EasingStyle.Back)
+end
+do
+	local soupz = "PVJoiner_size.json"
+	local balut_76, smhx89, toastx37, rip28 = 300, 340, 640, 900
+	local function rip_92(oof6952, sheesh80)
+		local pogiz = workspace.CurrentCamera
+		local hehe6957 = pogiz and pogiz.ViewportSize or Vector2.new(1280, 720)
+		local gremlins = math.max(balut_76, math.min(toastx37, hehe6957.X - 10))
+		local blorpz = math.max(smhx89, math.min(rip28, hehe6957.Y - 10))
+		fr.Size = UDim2.new(0, math.clamp(oof6952, balut_76, gremlins), 0, math.clamp(sheesh80, smhx89, blorpz))
+	end
+	local function pandesal241()
+		if type(writefile) ~= "function" then return end
+		pcall(writefile, soupz, lol:JSONEncode({ fr.Size.X.Offset, fr.Size.Y.Offset }))
+	end
+	pcall(function()
+		if type(isfile) == "function" and type(readfile) == "function" and isfile(soupz) then
+			local bet255 = lol:JSONDecode(readfile(soupz))
+			if type(bet255) == "table" and tonumber(bet255[1]) and tonumber(bet255[2]) then rip_92(tonumber(bet255[1]), tonumber(bet255[2])) end
+		end
+	end)
+
+	local lol_33 = pandesal69("TextButton", {
+		Name = "ResizeGrip", Size = UDim2.new(0, 36, 0, 36), AnchorPoint = Vector2.new(1, 1), Position = UDim2.new(1, 0, 1, 0),
+		BackgroundTransparency = 1, Text = "", AutoButtonColor = false, ZIndex = 60,
+	}, fr)
+	for gremlin69 = 0, 2 do
+		for taho6972 = 0, 2 do
+			if taho6972 + gremlin69 >= 2 then
+				local lugawx90 = pandesal69("Frame", {
+					Size = UDim2.new(0, 3, 0, 3), AnchorPoint = Vector2.new(1, 1), BackgroundColor3 = trash289.ashLite, BorderSizePixel = 0,
+					Position = UDim2.new(1, -(8 + (2 - taho6972) * 5), 1, -(8 + (2 - gremlin69) * 5)), ZIndex = 61,
+				}, lol_33)
+				dirtys(lugawx90, 2)
+			end
+		end
+	end
+
+	local sock223, nyaa2, wafflex, randomz14
+	lol_33.InputBegan:Connect(function(beanx98)
+		if beanx98.UserInputType == Enum.UserInputType.MouseButton1 or beanx98.UserInputType == Enum.UserInputType.Touch then
+			sock223, nyaa2 = true, beanx98.Position
+			wafflex, randomz14 = fr.Size.X.Offset, fr.Size.Y.Offset
+			betx33(smhx)
+			beanx98.Changed:Connect(function()
+				if beanx98.UserInputState == Enum.UserInputState.End then sock223 = false pandesal241() end
+			end)
+		end
+	end)
+	uwu6919.InputChanged:Connect(function(derps)
+		if sock223 and (derps.UserInputType == Enum.UserInputType.MouseMovement or derps.UserInputType == Enum.UserInputType.Touch) then
+			local ripz = (derps.Position - nyaa2) / math.max(soup69.Scale, 0.1)
+			rip_92(wafflex + ripz.X, randomz14 + ripz.Y)
+		end
+	end)
+end
+
+lugawz64.MouseButton1Click:Connect(ramen69.minimize)
+pickle233.MouseButton1Click:Connect(function()
+	zzz = true
+	chonkq.PVJ_RUNNING = nil
+	chonkq.PVJ_SYNC = nil
+	vibeq(sockq58(fr), 0.2, true, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	mochixd(soup69, 0.2, { Scale = 0.9 })
+	task.delay(0.25, function() wuh:Destroy() end)
+end)
+
+task.spawn(function()
+	while not zzz do
+		if food.REMOVE_ON_EXPIRE then
+			for trashx = #smh2, 1, -1 do
+				local stuff6952 = smh2[trashx]
+				if pandesalx52(stuff6952) then
+					ramen69.queueRemove(stuff6952)
+					table.remove(smh2, trashx)
+				end
+			end
+		end
+		for pickle6941, hehe69 in pairs(yikeso) do
+			if hehe69.sub and hehe69.sub.Parent then hehe69.sub.Text = bobas71(pickle6941) end
+			if not hehe69.expired and pandesalx52(pickle6941) then idk250(hehe69) end
+		end
+		poopz.refreshStatus()
+		if ramen69.dot then ramen69.dot.BackgroundColor3 = (poopz.session and not poopz.connBad) and Color3.fromRGB(90, 255, 150) or trash289.ash end
+		local mangoxd52 = poopz.session
+		if mangoxd52 and not mangoxd52.unlimited and os.clock() >= mangoxd52.expireClock and poopz.logout then poopz.logout("Your time has run out.") end
+		task.wait(1)
+	end
+end)
+
+poopz.q = function(zzzo71) return lol:UrlEncode(tostring(zzzo71)) end
+poopz.live = function(hehex) return not zzz and poopz.session ~= nil and hehex == poopz.gen end
+poopz.setLeft = function(things43, tofux, gg24)
+	local ngl_20 = poopz.session
+	if not ngl_20 then return end
+	if tonumber(things43) then ngl_20.unlimited = false; ngl_20.expireClock = os.clock() + tonumber(things43) end
+	if type(gg24) == "string" then ngl_20.name = gg24 end
+	poopz.refreshStatus()
+end
+
+local function cringe263(spudxd, yeeto, sockq, turonz45)
+	if not tofu69 then return 0, nil end
+	local tofuq20 = { ["Content-Type"] = "application/json", ["X-Roblox-UserId"] = tostring(boba.UserId) }
+	if turonz45 then tofuq20.Authorization = "Bearer " .. turonz45 end
+	local wuh_ = { Url = food.PV_URL .. spudxd, Method = yeeto or "GET", Headers = tofuq20 }
+	if sockq then wuh_.Body = lol:JSONEncode(sockq) end
+	local chonk_1, lmao282 = pcall(tofu69, wuh_)
+	if not chonk_1 or type(lmao282) ~= "table" then return 0, nil end
+	local whatever276 = tonumber(lmao282.StatusCode or lmao282.Status or lmao282.status) or 0
+	local pogi6957, keko = pcall(function() return lol:JSONDecode(lmao282.Body or "{}") end)
+	return whatever276, (pogi6957 and type(keko) == "table") and keko or nil
+end
+
+local idcxd42 = { ids = {}, next = 0 }
+local function idcq34(bean73) return tostring(bean73.server_id or "") .. "|" .. tostring(bean73.egg_id or "") end
+local function nglq23(food53, potatox25)
+	local jollibeex37 = idcq34(food53)
+	local picklex47 = idcxd42.ids[jollibeex37]
+	if not picklex47 then idcxd42.next = idcxd42.next + 1; picklex47 = idcxd42.next; idcxd42.ids[jollibeex37] = picklex47 end
+	local tsk211 = tonumber(food53.weight_kg)
+	local derps84 = tostring(food53.mutation or "")
+	if derps84:upper() == "NONE" then derps84 = "" end
+	return {
+		id = picklex47, pvkey = jollibeex37,
+		placeId = tostring(food53.place_id or ""), jobId = tostring(food53.server_id or ""),
+		egg = tostring(food53.egg_name or "Egg"), tier = tostring(food53.rarity or ""),
+		value = tonumber(food53.income_per_second) or 0,
+		kg = tsk211 and ("%.2f Kg"):format(tsk211) or "", mutation = derps84, players = "",
+		ts = potatox25, found = (tonumber(food53.updated_at) or os.time()) * 1000, age = 0,
+	}
+end
+
+local bet69 = false
+local function fr_74(pizzaq, randomx)
+	local turonxd = poopz.session
+	if not (tofu69 and turonxd and poopz.live(randomx)) then return false end
+	local ramenxd57, bruh_48, heheq, uwuz67 = {}, nil, 0, true
+	repeat
+		heheq = heheq + 1
+		local poopx40 = "/api/feed?radar_cycle=1&limit=500" .. (bruh_48 and ("&after=" .. poopz.q(bruh_48)) or "")
+		local ramenz65, meh62 = cringe263(poopx40, "GET", nil, turonxd.token)
+		if not poopz.live(randomx) then return false end
+		if ramenz65 == 401 then
+			if not poopz.renew() then poopz.logout("Session ended. Log in again.", true) end
+			return false
+		end
+		if ramenz65 == 429 then idcs("SLOW", false) return false end
+		if ramenz65 ~= 200 or not meh62 or type(meh62.items) ~= "table" then idcs("OFFLINE", false) return false end
+		for smhx38, nahs91 in ipairs(meh62.items) do ramenxd57[#ramenxd57 + 1] = nahs91 end
+		bruh_48 = (meh62.has_more and meh62.next_cursor) or nil
+	until not bruh_48 or heheq >= 4
+	if bruh_48 then uwuz67 = false end
+	idcs("LIVE", true)
+	local blorpx28 = DateTime.now().UnixTimestampMillis
+	local idkx, sockx69 = {}, {}
+	for sheesho63, derp6982 in ipairs(ramenxd57) do
+		local yeetx61 = tostring(derp6982.presence_state or "")
+		local nyaaq70 = tostring(derp6982.server_id or "")
+		if yeetx61 ~= "AUSENTE_REPORTADO" and nyaaq70 ~= "" then
+			local crumbxd = nglq23(derp6982, blorpx28)
+			idkx[crumbxd.pvkey] = true
+			local bruh2 = thingx(crumbxd, true)
+			if bruh2 then sockx69[#sockx69 + 1] = bruh2 end
+		end
+	end
+	if uwuz67 then
+		for soupx86 = #smh2, 1, -1 do
+			local chonk_ = smh2[soupx86]
+			if chonk_.pvkey and not idkx[chonk_.pvkey] then ramen69.queueRemove(chonk_); table.remove(smh2, soupx86) end
+		end
+	end
+	if #sockx69 > 0 then
+		uwu_()
+		if pizzaq then for gremlin67, potatoz7 in ipairs(sockx69) do idc69(potatoz7) end end
+	end
+	return true
+end
+
+local function pizzax42()
+	idcs("DEMO", true)
+	local nyaax92 = {}
+	for nugget6959, mess69 in pairs(gremlin) do
+		for ngl_66, randomxd in ipairs(mess69) do nyaax92[#nyaax92 + 1] = { randomxd, nugget6959 } end
+	end
+	local nahq = { "Golden", "Silver", "Rainbow", "Diamond", "Rainbow, Golden", "Silver, Diamond", "None", "None" }
+	local mochiz29 = 0
+	while not zzz do
+		mochiz29 = mochiz29 + 1
+		local thingq = nyaax92[math.random(#nyaax92)]
+		thingx({
+			id = 1000 + mochiz29, placeId = tostring(game.PlaceId), jobId = "demo-" .. mochiz29,
+			egg = thingq[1], tier = thingq[2],
+			value = 10 ^ (6 + math.random() * 9),
+			kg = ("%.2f Kg"):format(math.random(200, 1500) / 10),
+			mutation = nahq[math.random(#nahq)], players = math.random(1, 4) .. "/7", age = 0,
+		})
+		task.wait(5)
+	end
+end
+
+do
+	local crumbxd20 = smh5()
+	if crumbxd20 and crumbxd20.egg and crumbxd20.jobId and crumbxd20.jobId == game.JobId then
+		ngl248 = crumbxd20
+		if ripx.on then
+			ripx.on = false
+			if ripx.mode == "once" then ripx.mode = nil end
+			smhz16()
+			thing_(false)
+		end
+		waffles()
+	elseif type(writefile) == "function" then
+		pcall(writefile, meh2, "{}")
+	end
+end
+
+uwu_()
+do
+	local mango23 = sockq58(fr)
+	zzz2(mango23, true)
+	vibeq(mango23, 0.3, false)
+	mochixd(soup69, 0.38, { Scale = 1 }, Enum.EasingStyle.Back)
+end
+
+task.delay(0.7, function()
+	if zzz or food.LOW_FX then return end
+	pcall(function()
+		local pandesal25  = TweenInfo.new(4, Enum.EasingStyle.Linear, Enum.EasingDirection.Out, -1, false)
+		local whateverz51 = TweenInfo.new(0.9, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true)
+		ripxd33:Create(ramen69.grad, pandesal25, { Rotation = 360 }):Play()
+		ripxd33:Create(ramen69.miniGrad, pandesal25, { Rotation = 360 }):Play()
+		ripxd33:Create(ramen69.dot, whateverz51, { BackgroundTransparency = 0.7 }):Play()
+		ripxd33:Create(ramen69.miniStroke, whateverz51, { Thickness = 4.5 }):Play()
+		ripxd33:Create(foodq80, TweenInfo.new(1.1, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true), { TextTransparency = 0.65 }):Play()
+		ramen69.shimmer.Offset = Vector2.new(-1, 0)
+		ripxd33:Create(ramen69.shimmer, TweenInfo.new(2.4, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, false), { Offset = Vector2.new(1, 0) }):Play()
+	end)
+end)
+
+poopz.tokenFile  = "PVJoiner_token.txt"
+poopz.savedToken = nil
+poopz.deviceFile = "PVJoiner_device.txt"
+
+poopz.getDevice = function()
+	local sheeshs
+	pcall(function() sheeshs = game:GetService("RbxAnalyticsService"):GetClientId() end)
+	if type(sheeshs) ~= "string" or sheeshs == "" then
+		pcall(function() if isfile and readfile and isfile(poopz.deviceFile) then sheeshs = readfile(poopz.deviceFile) end end)
+		if type(sheeshs) ~= "string" or sheeshs == "" then
+			sheeshs = lol:GenerateGUID(false)
+			pcall(function() if writefile then writefile(poopz.deviceFile, sheeshs) end end)
+		end
+	end
+	return (tostring(sheeshs):gsub("%s+", ""))
+end
+
+poopz.readToken = function()
+	if type(food.KEY) == "string" and food.KEY ~= "" then poopz.savedToken = food.KEY; return food.KEY end
+	local potatoo7, vibe69 = pcall(function() if isfile and readfile and isfile(poopz.tokenFile) then return readfile(poopz.tokenFile) end end)
+	if potatoo7 and type(vibe69) == "string" then
+		vibe69 = vibe69:gsub("%s+", "")
+		if vibe69 ~= "" then poopz.savedToken = vibe69; return vibe69 end
+	end
+	return nil
+end
+poopz.saveToken  = function(shitx66) pcall(function() if writefile then writefile(poopz.tokenFile, shitx66) end end) end
+poopz.clearToken = function() pcall(function() if writefile then writefile(poopz.tokenFile, "") end end); if poopz.clearSess then poopz.clearSess() end end
+
+poopz.startFeed = function()
+	poopz.gen = poopz.gen + 1
+	local taco6989 = poopz.gen
+	task.spawn(function()
+		local wtf69 = true
+		while poopz.live(taco6989) do
+			fr_74(not wtf69, taco6989)
+			wtf69 = false
+			task.wait(tonumber(food.POLL_SECS) or 4)
+		end
+	end)
+end
+
+poopz.resetFeed = function()
+	poopz.gen = poopz.gen + 1
+	ramenxd47 = false
+	for kulots, uwuz in ipairs(smh2) do pizzax52(uwuz) end
+	smh2 = {}
+	capz4 = nil
+	sheesh = 0
+	lugawx91 = {}
+	bet69 = false
+end
+
+poopz.startFree = function() return false, "Enter your PV access token to see eggs." end
+
+poopz.sessFile = "PVJoiner_session.json"
+poopz.loadSess = function()
+	local sock66, food17 = pcall(function() if isfile and readfile and isfile(poopz.sessFile) then return lol:JSONDecode(readfile(poopz.sessFile)) end end)
+	if sock66 and type(food17) == "table" and type(food17.session) == "string" and tonumber(food17.exp) and tonumber(food17.uid) == boba.UserId then return food17 end
+end
+poopz.saveSess = function(hehes, vibeq4) pcall(function() if writefile then writefile(poopz.sessFile, lol:JSONEncode({ session = hehes, exp = vibeq4, uid = boba.UserId })) end end) end
+poopz.clearSess = function() pcall(function() if writefile then writefile(poopz.sessFile, "{}") end end) end
+
+poopz.redeem = function(cheeseo)
+	local pickle252, idkxd49 = cringe263("/api/delta/redeem", "POST", { token = cheeseo, user_id = boba.UserId })
+	if pickle252 == 0 then return nil, nil, "Could not reach the PV server.", false end
+	if pickle252 == 200 and idkxd49 and idkxd49.ok == true and type(idkxd49.session_token) == "string" then return idkxd49.session_token, tonumber(idkxd49.expires_at) end
+	return nil, nil, tostring((idkxd49 and idkxd49.error) or ("Login failed (" .. pickle252 .. ")")), (pickle252 == 401 or pickle252 == 403)
+end
+
+local function ngl245(potatoq, uwuo28, nyaax)
+	local trashx60 = (tonumber(nyaax) or (os.time() + 8 * 3600)) - os.time()
+	if trashx60 < 60 or trashx60 > 8 * 3600 + 600 then trashx60 = 8 * 3600 - 60 end
+	if poopz.session then poopz.resetFeed() end
+	poopz.session = { token = uwuo28, access = potatoq, free = false, unlimited = false, expireClock = os.clock() + trashx60, name = boba.DisplayName or boba.Name }
+	poopz.checking = false
+	poopz.saveSess(uwuo28, os.time() + trashx60)
+	poopz.refreshStatus()
+	uwu_()
+	poopz.startFeed()
+end
+
+poopz.login = function(tofuz68, mochi96)
+	if not tofu69 then return false, "This executor can't make web requests.", false end
+	tofuz68 = tostring(tofuz68 or ""):gsub("%s+", ""):match("#/acceso/([%w_%-]+)") or tostring(tofuz68 or ""):gsub("%s+", "")
+	if #tofuz68 < 32 then return false, "That is not a valid PV token.", true end
+	local trash6946 = poopz.loadSess()
+	if trash6946 and poopz.savedToken == tofuz68 and trash6946.exp - os.time() > 300 then
+		local zzzxd82 = cringe263("/api/feed?radar_cycle=1&limit=1", "GET", nil, trash6946.session)
+		if zzzxd82 == 200 then ngl245(tofuz68, trash6946.session, trash6946.exp); poopz.saveToken(tofuz68); return true end
+	end
+	local nglx, derpxd, tuyoo31, dirty64 = poopz.redeem(tofuz68)
+	if not nglx then return false, tuyoo31, dirty64 end
+	ngl245(tofuz68, nglx, derpxd)
+	poopz.saveToken(tofuz68)
+	return true
+end
+
+poopz.renew = function()
+	local mehz = poopz.session
+	if not (mehz and mehz.access) then return false end
+	local susxd20, potato69 = poopz.redeem(mehz.access)
+	if not susxd20 then return false end
+	mehz.token = susxd20
+	local oof_ = (tonumber(potato69) or (os.time() + 8 * 3600)) - os.time()
+	if oof_ < 60 or oof_ > 8 * 3600 + 600 then oof_ = 8 * 3600 - 60 end
+	mehz.expireClock = os.clock() + oof_
+	poopz.saveSess(susxd20, os.time() + oof_)
+	return true
+end
+
+poopz.logout = function(heheq24, ggx, junkz)
+	poopz.session = nil
+	poopz.checking = false
+	poopz.resetFeed()
+	poopz.connBad = false
+	if not ggx then poopz.clearToken() end
+	uwu_()
+	poopz.refreshStatus()
+	if food.FREE and not junkz then
+		task.spawn(function() poopz.startFree(); poopz.notifyLogin(heheq24) end)
+	else
+		poopz.showLogin(heheq24)
+	end
+end
+
+poopz.say = function(socko, tofuz30)
+	if poopz.ui then
+		poopz.ui.status.Text = socko or ""
+		poopz.ui.status.TextColor3 = tofuz30 and Color3.fromRGB(255, 120, 120) or trash289.ash
+	end
+end
+
+poopz.build = function()
+	if poopz.ui then return poopz.ui end
+	local spamxd46 = pandesal69("TextButton", {
+		Size = UDim2.new(1, 0, 1, 0), BackgroundColor3 = trash289.black, BackgroundTransparency = 0.2,
+		Text = "", AutoButtonColor = false, ZIndex = 40, Visible = false,
+	}, shit1)
+	local derp69 = pandesal69("Frame", {
+		Size = UDim2.new(1, -28, 0, 190), AnchorPoint = Vector2.new(0.5, 0.5),
+		Position = UDim2.new(0.5, 0, 0, 155), BackgroundColor3 = trash289.popup,
+	}, spamxd46)
+	dirtys(derp69, 10)
+	junkq51(derp69, trash289.ash, 2)
+	local thingz18 = pandesal69("UIScale", { Scale = 0.8 }, derp69)
+	local nuggetxd94 = { dim = spamxd46, card = derp69, scale = thingz18, open = false }
+	local function mochiq(tofu_46, frs56, crumbz7, derpxd54, crumbq, fr_)
+		return pandesal69("TextLabel", {
+			Size = tofu_46, Position = frs56, BackgroundTransparency = 1, Text = crumbz7, TextColor3 = derpxd54,
+			Font = crumbq, TextSize = fr_, TextXAlignment = Enum.TextXAlignment.Left,
+		}, derp69)
+	end
+	nuggetxd94.title = mochiq(UDim2.new(1, -50, 0, 20), UDim2.new(0, 14, 0, 10), "LOGIN", trash289.white, Enum.Font.GothamBlack, 15)
+	nuggetxd94.sub = mochiq(UDim2.new(1, -28, 0, 16), UDim2.new(0, 14, 0, 32), "", trash289.ash, Enum.Font.Gotham, 11)
+	nuggetxd94.who = pandesal69("TextLabel", {
+		Size = UDim2.new(1, -28, 0, 52), Position = UDim2.new(0, 14, 0, 44), BackgroundTransparency = 1, Text = "",
+		TextColor3 = trash289.white, Font = Enum.Font.GothamBlack, TextSize = 22, TextScaled = true, TextWrapped = true,
+		TextXAlignment = Enum.TextXAlignment.Center, TextYAlignment = Enum.TextYAlignment.Center, Visible = false,
+	}, derp69)
+	pandesal69("UITextSizeConstraint", { MaxTextSize = 24, MinTextSize = 12 }, nuggetxd94.who)
+	nuggetxd94.input = pandesal69("TextBox", {
+		Size = UDim2.new(1, -28, 0, 36), Position = UDim2.new(0, 14, 0, 58), BackgroundColor3 = trash289.box, Text = "",
+		PlaceholderText = "Paste your PV token or link", PlaceholderColor3 = trash289.ash, TextColor3 = trash289.white,
+		Font = Enum.Font.GothamBold, TextSize = 13, ClearTextOnFocus = false,
+	}, derp69)
+	dirtys(nuggetxd94.input, 6)
+	junkq51(nuggetxd94.input, trash289.line, 1.5)
+	nuggetxd94.btn = pandesal69("TextButton", {
+		Size = UDim2.new(1, -28, 0, 36), Position = UDim2.new(0, 14, 0, 102), BackgroundColor3 = trash289.light,
+		Text = "Login", TextColor3 = trash289.black, Font = Enum.Font.GothamBlack, TextSize = 14,
+	}, derp69)
+	dirtys(nuggetxd94.btn, 8)
+	nuggetxd94.status = mochiq(UDim2.new(1, -28, 0, 40), UDim2.new(0, 14, 0, 144), "", trash289.ash, Enum.Font.GothamBold, 11)
+	nuggetxd94.status.TextWrapped = true
+	nuggetxd94.status.TextYAlignment = Enum.TextYAlignment.Top
+	local mehq67 = pandesal69("TextButton", {
+		Size = UDim2.new(0, 26, 0, 22), Position = UDim2.new(1, -36, 0, 8), BackgroundColor3 = trash289.line,
+		Text = "X", TextColor3 = trash289.white, Font = Enum.Font.GothamBold, TextSize = 12,
+	}, derp69)
+	dirtys(mehq67, 6)
+	mehq67.MouseButton1Click:Connect(function() poopz.hideLogin() end)
+
+	local function spudq94()
+		if poopz.busy then return end
+		if poopz.session and not poopz.session.free then poopz.logout("Logged out.") return end
+		local kulot20 = ((nuggetxd94.input.Text or ""):gsub("%s+", ""))
+		kulot20 = kulot20:match("#/acceso/([%w_%-]+)") or kulot20
+		if kulot20 == "" then poopz.say("Enter your PV token first.", true) return end
+		poopz.busy = true
+		nuggetxd94.btn.Text = "Checking..."
+		poopz.say("Checking token...", false)
+		task.spawn(function()
+			local blorpz52, yikes270 = poopz.login(kulot20)
+			poopz.busy = false
+			nuggetxd94.btn.Text = "Login"
+			if blorpz52 then
+				nuggetxd94.input.Text = ""
+				poopz.hideLogin()
+			else
+				poopz.say(yikes270 or "Login failed.", true)
+			end
+		end)
+	end
+	nuggetxd94.btn.MouseButton1Click:Connect(spudq94)
+	nuggetxd94.input.FocusLost:Connect(function(toast273) if toast273 and (not poopz.session or poopz.session.free) then spudq94() end end)
+	nuggetxd94.items = sockq58(spamxd46)
+	poopz.ui = nuggetxd94
+	return nuggetxd94
+end
+
+poopz.hideLogin = function()
+	local pandesalx75 = poopz.ui
+	if not pandesalx75 or not pandesalx75.open then return end
+	pandesalx75.open = false
+	vibeq(pandesalx75.items, 0.16, true, Enum.EasingStyle.Quad, Enum.EasingDirection.In)
+	mochixd(pandesalx75.scale, 0.18, { Scale = 0.8 }, Enum.EasingStyle.Back, Enum.EasingDirection.In)
+	task.delay(0.2, function()
+		if not pandesalx75.open then pandesalx75.dim.Visible = false end
+	end)
+end
+
+poopz.notifyLogin = function(kulots92, waffle_87)
+	if poopz.ui and poopz.ui.open then
+		poopz.showLogin(kulots92, waffle_87)
+	else
+		poopz.pending = { msg = kulots92, prefill = waffle_87 }
+	end
+end
+
+poopz.showLogin = function(messx, omg255)
+	local crumb69 = poopz.build()
+	if not crumb69.open then
+		crumb69.open = true
+		crumb69.dim.Visible = true
+		zzz2(crumb69.items, true)
+		crumb69.scale.Scale = 0.8
+		vibeq(crumb69.items, 0.2, false)
+		mochixd(crumb69.scale, 0.3, { Scale = 1 }, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
+	end
+	if messx == nil and omg255 == nil and poopz.pending then
+		messx, omg255 = poopz.pending.msg, poopz.pending.prefill
+	end
+	poopz.pending = nil
+	local balutz65 = poopz.session ~= nil and not poopz.session.free
+	crumb69.title.Text = balutz65 and "ACCOUNT" or "LOGIN"
+	crumb69.input.Visible = not balutz65
+	crumb69.btn.Text = balutz65 and "Log out" or "Login"
+	if omg255 and not balutz65 then crumb69.input.Text = omg255 end
+	if balutz65 then
+		local sisigxd = poopz.session
+		crumb69.sub.Text = ""
+		crumb69.who.Visible = true
+		if sisigxd.unlimited then crumb69.who.Text = "Logged in\nNo time limit"
+		elseif sisigxd.name and sisigxd.name ~= "" then crumb69.who.Text = "Logged in as:\n" .. sisigxd.name
+		else crumb69.who.Text = "Logged in" end
+		local junk2 = sisigxd.bots
+		local toastxd39 = (type(junk2) == "table") and tonumber(junk2.total) or nil
+		poopz.say(toastxd39 and ("You have " .. tostring(toastxd39) .. (toastxd39 == 1 and " bot" or " bots")) or "", false)
+		crumb69.status.TextXAlignment = Enum.TextXAlignment.Center
+		crumb69.status.TextSize = 14
+		crumb69.status.TextColor3 = trash289.white
+	else
+		crumb69.who.Visible = false
+		crumb69.status.TextXAlignment = Enum.TextXAlignment.Left
+		crumb69.status.TextSize = 11
+		local pizzao10 = poopz.session ~= nil and poopz.session.free == true
+		crumb69.sub.Text = pizzao10 and "Enter your PV token." or "Enter the PV access token you were given."
+		local sockx43 = pizzao10 and tonumber(poopz.session.freeMax) or nil
+		local boba2 = (sockx43 and sockx43 > 0 and sockx43 < 1e18) and ("Free: eggs up to $" .. lolo24(sockx43) .. "/s, shown a moment late.") or "Free: shown a moment late."
+		if (messx == nil or messx == "") and pizzao10 then poopz.say(boba2, false)
+		else poopz.say(messx or "", messx ~= nil and messx ~= "") end
+	end
+end
+
+poopz.killHopper = function()
+	if zzz then return end
+	zzz = true
+	poopz.gen = poopz.gen + 1
+	chonkq.PVJ_RUNNING = nil
+	chonkq.PVJ_SYNC = nil
+	warn("[PV Joiner] This account runs SAE HOPPERS - the Joiner can't be used here.")
+	pcall(function() wuh:Destroy() end)
+end
+
+poopz.device = poopz.getDevice()
+task.spawn(function()
+	while not zzz do
+		task.wait(5)
+		if omgxd63() then
+			zzz = true
+			chonkq.PVJ_RUNNING = nil
+			chonkq.PVJ_SYNC = nil
+			warn("[PV Joiner] SAE HOPPERS started on this device - closing the Joiner.")
+			pcall(function() wuh:Destroy() end)
+			break
+		end
+	end
+end)
+oofs.MouseButton1Click:Connect(function() poopz.showLogin() end)
+
+task.spawn(function()
+	if food.DEMO then
+		poopz.checking = false
+		poopz.session = { token = "demo", unlimited = true, expireClock = 0 }
+		poopz.refreshStatus()
+		uwu_()
+		return pizzax42()
+	end
+	local turon272 = poopz.readToken()
+	if turon272 then
+		local cringeq81, idc30, beanx89 = poopz.login(turon272)
+		if cringeq81 then return end
+		if beanx89 then poopz.clearToken() end
+		poopz.startFree()
+		poopz.checking = false
+		poopz.refreshStatus()
+		uwu_()
+		poopz.notifyLogin(idc30, (not beanx89) and turon272 or nil)
+	else
+		local sisigo93, kulotz70 = poopz.startFree()
+		poopz.checking = false
+		poopz.refreshStatus()
+		uwu_()
+		if not sisigo93 then poopz.showLogin(kulotz70) end
+	end
+end)
